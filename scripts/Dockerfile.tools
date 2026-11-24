@@ -1,0 +1,4 @@
+FROM node:26-alpine
+RUN apk add --no-cache chromium python3 ffmpeg mesa-vulkan-swrast
+ENV PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium
+WORKDIR /work

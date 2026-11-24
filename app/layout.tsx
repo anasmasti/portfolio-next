@@ -1,55 +1,50 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import Script from "next/script";
-import "../styles/globals.scss";
-import Copyright from "../components/shared/Copyright";
-
+import { type ReactNode } from "react";
+import { connection } from "next/server";
+import "../styles/site.css";
+import WorldProvider from "../components/site/WorldProvider";
+import Shell from "../components/site/Shell";
 export const metadata: Metadata = {
+  metadataBase: new URL("https://anasmasti.com"),
   title: {
-    default: "Anas Masti",
-    template: "%s | Anas Masti",
+    default: "Anas Galaxy",
+    template: "%s | Anas Galaxy",
   },
-  description: "Hey, I'm Anas Masti, I'm a Web developer based in Morocco",
-  keywords: [
-    "Anas",
-    "Masti",
-    "Anas Masti",
-    "anasmasti",
-    "Developpeur web",
-    "Developpeur Angular",
-    "Developpeur VueJs",
-    "Angular",
-    "React.js",
-    "React",
-    "Next.js",
-    "NextJs",
-    "VueJs",
-    "Javascript",
-    "Maroc",
-    "Morocco",
-    "Developer",
-    "Full-Stack",
-  ],
+  description:
+    "Anas Masti, Full-Stack JavaScript Engineer based in Morocco. Web applications, mobile apps, developer tools and another creative world as Muzvn00.",
   authors: [{ name: "Anas Masti" }],
-  verification: {
-    google: "e7uObb_R2u4MF6JYc14AYBpZSN8ArazQ_YD0iNnm_UY",
+  alternates: { canonical: "/" },
+  verification: { google: "e7uObb_R2u4MF6JYc14AYBpZSN8ArazQ_YD0iNnm_UY" },
+  openGraph: {
+    type: "website",
+    siteName: "Anas Galaxy",
+    title: "Anas Galaxy",
+    description:
+      "Two worlds. One curious mind. Explore the work of Anas Masti, also known as Muzvn00.",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  twitter: { card: "summary", creator: "@muzvn00" },
 };
-
-type RootLayoutProps = Readonly<{
+export default async function RootLayout({
+  children,
+}: {
   children: ReactNode;
-}>;
-
-export default function RootLayout({ children }: RootLayoutProps) {
+}) {
+  await connection();
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/manrope.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
-        <Script src="/static/js/three.min.js" strategy="beforeInteractive" />
-        {children}
-        <Copyright />
+        <WorldProvider>
+          <Shell>{children}</Shell>
+        </WorldProvider>
       </body>
     </html>
   );

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import ContactSection from "../../components/contact/ContactSection";
-
+import ContactPanel from "../../components/site/ContactPanel";
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Contact Me",
+  title: "Contact",
+  alternates: { canonical: "/contact" },
 };
-
 export default function ContactPage() {
   return (
-    <section>
-      <ContactSection />
-    </section>
+    <div className="content-wrap page-content contact-page">
+      <ContactPanel />
+    </div>
   );
 }

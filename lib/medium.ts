@@ -6,6 +6,22 @@ export type MediumPost = {
 };
 
 const FEED_URL = "https://anasmasti.medium.com/feed";
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+
+function publicHttpsLink(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
 
 function stripCdata(value: string) {
   return value.replaceAll("<![CDATA[", "").replaceAll("]]>", "").trim();
@@ -21,17 +37,13 @@ function getTag(item: string, tag: string) {
 function extractImageFromContent(content: string) {
   const pattern = /<img[^>]+src="([^"]+)"/i;
   const match = pattern.exec(content);
-  return match?.[1] ?? "";
+  return match ? publicHttpsLink(match[1]) : "";
 }
 
 function formatDate(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }).format(date);
+  return dateFormat.format(date);
 }
 
 function parseFeed(xml: string): MediumPost[] {
@@ -41,7 +53,7 @@ function parseFeed(xml: string): MediumPost[] {
     .map((chunk) => {
       const item = chunk.split("</item>")[0];
       const title = getTag(item, "title");
-      const link = getTag(item, "link").split("?")[0];
+      const link = publicHttpsLink(getTag(item, "link").split("?")[0]);
       const pubDate = getTag(item, "pubDate");
       const content = getTag(item, "content:encoded");
       const image = extractImageFromContent(content);
@@ -58,8 +70,15 @@ function parseFeed(xml: string): MediumPost[] {
 }
 
 export async function fetchMediumPosts() {
-  const res = await fetch(FEED_URL, { next: { revalidate: 3600 } });
-  if (!res.ok) return [];
-  const xml = await res.text();
-  return parseFeed(xml);
+  try {
+    const res = await fetch(FEED_URL, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return parseFeed(xml);
+  } catch {
+    return [];
+  }
 }

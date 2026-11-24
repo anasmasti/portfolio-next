@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Extra Pipe — connected pipeline monogram</title>
+  <defs>
+    <linearGradient id="brand" x1="4" y1="8" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BB005D" />
+      <stop offset=".5" stop-color="#8B20CA" />
+      <stop offset="1" stop-color="#5B21B6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brand)" />
+  <path
+    d="M18 48V24a8 8 0 0 1 8-8h12a10 10 0 0 1 0 20H18"
+    stroke="#FFF"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M18 48h20"
+    stroke="#FFF"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

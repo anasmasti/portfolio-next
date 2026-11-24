@@ -16,11 +16,20 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "yarn"
+          node-version-file: ".nvmrc"
+          cache: "npm"
 
       - name: Install
-        run: yarn install --frozen-lockfile
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
 
       - name: Test
-        run: yarn test
+        run: npm test
+
+      - name: Build
+        run: npm run build

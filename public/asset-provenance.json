@@ -1,0 +1,55 @@
+[
+  {
+    "file": "public/images/ilm-learning.webp",
+    "source": "ILM/mobile/mobile/branding/play-store/2026-11-v3/captures/path-en.png",
+    "sha256": "b26bcefe208a75667dabd7b9f086189cc8bbe7358a088a7c42481797caed358b"
+  },
+  {
+    "file": "public/images/qeblah.webp",
+    "source": "Qeblah/assets/brand/preview.png",
+    "sha256": "04f05ac82bca14d9a80b567d59fc13bee1fb10221cc566dc78d7148e9c74d01c"
+  },
+  {
+    "file": "public/images/sunny.webp",
+    "source": "Wait is it sunny/source/assets/store/skill-v2/captures/timeline-day.png",
+    "sha256": "9439a8aa7f8cc330029edeb8157b1424cc7544450233699f1c7d7169803477f1"
+  },
+  {
+    "file": "public/images/just-black.webp",
+    "source": "Just Black 3/assets/screenshots/react-tsx.jpg",
+    "sha256": "facbf7784a0d4676e3da3d03e38b80ea9faf7874caf3cfb81b80d8ed3a7b6a02"
+  },
+  {
+    "file": "public/images/screenloom.webp",
+    "source": "Screenloom/artifacts/examples/preview-en.png",
+    "sha256": "237e052010a95eb2ca7e34604d0c61ae6bdbf45e84e51e79495fa22e0873e6b0"
+  },
+  {
+    "file": "public/images/stray.jpg",
+    "source": "https://i.ytimg.com/vi/WwVmcxc1zX4/hqdefault.jpg"
+  },
+  {
+    "file": "public/images/limbo.jpg",
+    "source": "https://i.ytimg.com/vi/PfG8N4WXiDs/hqdefault.jpg"
+  },
+  {
+    "file": "public/fonts/manrope.woff2",
+    "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+    "license": "public/fonts/manrope-OFL.txt"
+  },
+  {
+    "file": "public/fonts/manrope.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf",
+    "license": "public/fonts/manrope-OFL.txt"
+  },
+  {
+    "file": "public/fonts/cinzel.woff2",
+    "source": "https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7.woff2",
+    "license": "public/fonts/cinzel-OFL.txt"
+  },
+  {
+    "file": "public/fonts/cinzel.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
+    "license": "public/fonts/cinzel-OFL.txt"
+  }
+]
