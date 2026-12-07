@@ -24,33 +24,11 @@
 .button-primary:hover {
   background: #fff1fd;
 }
-[data-world="muzvn00"] .scene-static {
-  background:
-    radial-gradient(
-      ellipse 42% 24% at 66% 49%,
-      #aae4ef66,
-      #426cba35 40%,
-      transparent 95%
-    ),
-    url("/images/galaxy-orbit.webp") center / cover no-repeat;
-  filter: hue-rotate(35deg);
-}
-[data-world="muzvn00"] .galaxy-hero h1 em {
-  background-image: linear-gradient(110deg, #c6ffff, #5edced 46%, #a6a4ff);
-}
-[data-world="muzvn00"] .identity-card-inner {
-  transform: rotateX(7deg) rotateY(165deg) rotateZ(6deg);
-}
-[data-world="muzvn00"] .identity-card:hover .identity-card-inner {
-  transform: rotateX(2deg) rotateY(176deg) rotateZ(2deg);
-}
-.contact-info h1 em,
 .section-heading h2 em {
   color: var(--accent);
 }
 .project-card,
-.video-card,
-.contact-form-wrap {
+.video-card {
   background: #161329ed;
   border-color: #d2c2fc30;
   border-radius: 14px;
@@ -245,13 +223,6 @@
   font-size: 14px;
   line-height: 1.6;
   color: #e0d4ef;
-}
-.relay-station .contact-info h1 {
-  font-size: clamp(52px, 7vw, 102px);
-  line-height: 0.98;
-}
-.relay-station .contact-info h1 em {
-  display: block;
 }
 .relay-station[data-signal="sending"] .relay-signal b {
   animation: relay-pulse 0.8s ease-in-out infinite alternate;

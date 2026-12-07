@@ -279,37 +279,6 @@
   background: #35234e;
   color: #f6e8ff;
 }
-.bench-body {
-  width: min(1050px, calc(100% - 32px));
-  margin: 24px auto 0;
-  padding-top: 14px;
-  outline: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(212px, 0.36fr);
-  gap: clamp(16px, 3vw, 32px);
-  align-items: start;
-}
-.bench-station {
-  min-width: 0;
-  padding: clamp(16px, 3.4vw, 38px);
-  border: 1px solid var(--lab-line);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 16% 0%, #271d40, transparent 72%), #101122;
-  box-shadow: 0 14px 36px #02040b45;
-}
-.bench-station h2 {
-  margin: 0;
-  font-size: clamp(24px, 3.1vw, 38px);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-}
-.bench-context {
-  margin: 0 0 10px;
-  color: var(--lab-accent);
-  font-size: 12px;
-  font-weight: 650;
-}
 .bench-description {
   margin: 9px 0 0;
   max-width: 52ch;
@@ -571,9 +540,6 @@
   gap: 10px 16px;
 }
 @media (max-width: 730px) {
-  .bench-body {
-    grid-template-columns: 1fr;
-  }
   .bench-patch {
     padding-top: 0;
   }
