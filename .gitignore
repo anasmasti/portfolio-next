@@ -37,3 +37,7 @@ audit-initial.json
 
 # vercel
 .vercel
+
+# local assistant notes
+CLAUDE.md
+AGENTS.md
