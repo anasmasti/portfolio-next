@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   normalizeContactFormData,
   validateContactData,
-} from "../lib/contact-validation";
-import { allowContact } from "../lib/contact-rate-limit";
+} from "../lib/contact/contact-validation";
+import { allowContact } from "../services/contact/contact-rate-limit";
 vi.mock("server-only", () => ({}));
 const delivery = vi.hoisted(() => vi.fn());
 vi.mock("../services/contact/sendMessage", () => ({ default: delivery }));

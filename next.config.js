@@ -10,7 +10,7 @@ const nextConfig = {
       "script-src 'self' 'unsafe-inline'" +
         (production ? "" : " 'unsafe-eval'"),
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://cdn-images-1.medium.com",
+      "img-src 'self' data: blob: https://cdn-images-1.medium.com https://i.ytimg.com",
       "font-src 'self' data:",
       "connect-src 'self'" +
         (production ? "" : " ws://localhost:* ws://127.0.0.1:*"),

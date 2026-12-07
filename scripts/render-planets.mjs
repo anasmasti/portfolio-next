@@ -49,19 +49,28 @@ function surface(x, y, z, ice) {
     const shelf = clamp((swirl - 0.46) * 6);
     const current = clamp(1 - ridge * 36);
     return blend(
-      blend([10, 19, 32], [45, 66, 86], shelf),
-      [137, 159, 176],
+      blend([18, 33, 55], [62, 95, 112], shelf),
+      [162, 200, 211],
       current * 0.87 + clamp((fine - 0.52) * 2) * 0.12
     );
   }
-  const latitude = y * 19 + swirl * 10 + Math.sin(z * 4 + x * 2) * 0.8;
-  const band = 0.5 + 0.5 * Math.sin(latitude);
-  const base = blend([27, 12, 49], [80, 44, 117], band * 0.72 + fine * 0.26);
-  return blend(
-    base,
-    [151, 105, 182],
-    clamp((band - 0.64) * 2 + (swirl - 0.4) * 1.6)
+  const latitude = y * 13 + (swirl - .5) * 4.8 + .55 * Math.sin(z * 3 + x);
+  const jet = .5 + .5 * Math.sin(latitude);
+  const wisps = .5 + .5 * Math.sin(latitude * 5 + fine * 7);
+  const haze = clamp(.15 + jet * .48 + .24 * wisps + .35 * (fine - .45));
+  const contrast = clamp((haze - 0.5) * 1.4 + 0.5);
+  const violet = blend([28, 14, 56], [148, 92, 196], contrast);
+  // Hot pink belts and pale cloud tops break up the violet.
+  const belt = clamp((swirl - 0.5) * 5) * (1 - jet * 0.5);
+  const cloud = blend(
+    blend(violet, [192, 94, 150], belt * 0.5),
+    [220, 196, 232],
+    clamp((contrast - 0.72) * 3) * 0.5
   );
+  const storm = Math.hypot((x + .23) * 1.4, (y - .18) * 3.8);
+  const eye = Math.exp(-9 * storm * storm) * Math.max(z, 0);
+  return blend(cloud, [212, 144, 136], eye * (.45 + .55 * Math.cos(storm * 33 + fine * 4)));
+
 }
 
 for (const world of ["anas", "muzvn00"]) {
@@ -101,7 +110,7 @@ for (const world of ["anas", "muzvn00"]) {
       const rim = Math.pow(1 - z, 3.6) * (0.4 + light * 0.6);
       rgb = blend(
         rgb.map((v) => v * (0.2 + light * 1.05)),
-        ice ? [140, 170, 193] : [173, 126, 213],
+        ice ? [140, 170, 193] : [125, 91, 161],
         rim * 0.88
       );
       rgba[index] = clamp(rgb[0], 0, 255);
@@ -113,3 +122,59 @@ for (const world of ["anas", "muzvn00"]) {
     .webp({ quality: 91 })
     .toFile(`public/images/planet-${world}.webp`);
 }
+
+// Bake the static additive glow with the galaxy shader's original colors.
+const nebulaSize = 512;
+const nebula = Buffer.alloc(nebulaSize * nebulaSize * 3);
+const fraction = (value) => value - Math.floor(value);
+const nebulaHash = (x, y) =>
+  fraction(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+const mix = (a, b, t) => a + (b - a) * t;
+function nebulaNoise(x, y) {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = fraction(x);
+  const fy = fraction(y);
+  const sx = fx * fx * (3 - 2 * fx);
+  const sy = fy * fy * (3 - 2 * fy);
+  return mix(
+    mix(nebulaHash(ix, iy), nebulaHash(ix + 1, iy), sx),
+    mix(nebulaHash(ix, iy + 1), nebulaHash(ix + 1, iy + 1), sx),
+    sy
+  );
+}
+
+const cool = [0.24, 0.29, 0.69];
+const bright = [0.77, 0.61, 0.83];
+const warm = [1, 0.79, 0.52];
+for (let row = 0; row < nebulaSize; row++) {
+  for (let col = 0; col < nebulaSize; col++) {
+    const x = ((col + 0.5) / nebulaSize) * 2 - 1;
+    const y = 1 - ((row + 0.5) / nebulaSize) * 2;
+    const radius = Math.hypot(x, y);
+    const angle = Math.atan2(y, x);
+    const noise =
+      nebulaNoise(x * 30, y * 30) * 0.5 +
+      nebulaNoise(x * 75, y * 75) * 0.25 +
+      nebulaNoise(x * 160, y * 160) * 0.125;
+    const spiral =
+      (0.5 + 0.5 * Math.sin(angle * 3 - radius * 15 + noise * 3.7)) ** 3;
+    const lane = nebulaNoise(x * 16 + noise, y * 16 - noise);
+    const dust = (0.12 + .88 * spiral) * Math.max(0, 1 - radius) ** 1.7 * (.2 + noise) * (.3 + lane * .75);
+    const core = Math.exp(-radius * 19) * 0.9;
+    const index = (row * nebulaSize + col) * 3;
+    for (let channel = 0; channel < 3; channel++) {
+      nebula[index + channel] = Math.round(
+        clamp(
+          mix(cool[channel], bright[channel], noise) * dust +
+            warm[channel] * core
+        ) * 255
+      );
+    }
+  }
+}
+await sharp(nebula, {
+  raw: { width: nebulaSize, height: nebulaSize, channels: 3 },
+})
+  .webp({ quality: 94, smartSubsample: true })
+  .toFile("public/images/galaxy-nebula.webp");

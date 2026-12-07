@@ -1,5 +1,5 @@
 import "server-only";
-import type { ContactData } from "../../lib/contact-validation";
+import type { ContactData } from "../../lib/contact/contact-validation";
 export default async function sendContactMessage(data: ContactData): Promise<"limited" | void> {
   const base = process.env.CONTACT_API_URL;
   const key = process.env.CONTACT_API_KEY;

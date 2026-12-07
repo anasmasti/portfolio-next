@@ -1,0 +1,654 @@
+/* The dimensional seam is decorative and never captures input. */
+.project-body > p {
+  font-size: 12px;
+}
+/* Galaxy and lenticular identity card */
+.site {
+  --accent: #f5cdff;
+  --muted: #bcb8d3;
+  background:
+    radial-gradient(ellipse 80% 32rem at 85% 0%, #26213f 0%, transparent 90%),
+    #090814;
+}
+.site[data-world="muzvn00"] {
+  --accent: #9ff6f8;
+  background:
+    radial-gradient(ellipse 80% 32rem at 85% 0%, #12353e 0%, transparent 90%),
+    #090814;
+}
+.button-primary {
+  border-radius: 99px;
+  background: var(--accent);
+  color: #171126;
+}
+.button-primary:hover {
+  background: #fff1fd;
+}
+[data-world="muzvn00"] .scene-static {
+  background:
+    radial-gradient(
+      ellipse 42% 24% at 66% 49%,
+      #aae4ef66,
+      #426cba35 40%,
+      transparent 95%
+    ),
+    url("/images/galaxy-orbit.webp") center / cover no-repeat;
+  filter: hue-rotate(35deg);
+}
+[data-world="muzvn00"] .galaxy-hero h1 em {
+  background-image: linear-gradient(110deg, #c6ffff, #5edced 46%, #a6a4ff);
+}
+[data-world="muzvn00"] .identity-card-inner {
+  transform: rotateX(7deg) rotateY(165deg) rotateZ(6deg);
+}
+[data-world="muzvn00"] .identity-card:hover .identity-card-inner {
+  transform: rotateX(2deg) rotateY(176deg) rotateZ(2deg);
+}
+.contact-info h1 em,
+.section-heading h2 em {
+  color: var(--accent);
+}
+.project-card,
+.video-card,
+.contact-form-wrap {
+  background: #161329ed;
+  border-color: #d2c2fc30;
+  border-radius: 14px;
+}
+.project-card:hover {
+  border-color: var(--accent);
+}
+.filters button[aria-pressed="true"] {
+  background: #48345e;
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* The landing page is a system map. The current planet opens its destinations. */
+.planet {
+  --planet-glow: #ffc1ed;
+  width: min(100%, 350px);
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  border-radius: 22px;
+  transition: transform 0.55s ease;
+}
+.planet[aria-pressed="true"] .planet-visual::after {
+  border-color: color-mix(in srgb, var(--planet-glow), transparent 27%);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--planet-glow), transparent 64%);
+}
+.planet[aria-pressed="true"] {
+  transform: scale(1.07);
+}
+.planet:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+.planet[aria-pressed="true"] .planet-label {
+  border-color: var(--planet-glow);
+  color: var(--planet-glow);
+}
+[data-motion="on"] .planet-visual img {
+  animation: planet-drift 8s ease-in-out infinite alternate;
+}
+[data-motion="on"] .planet-muzvn00 .planet-visual img {
+  animation-delay: -4s;
+}
+@keyframes planet-drift {
+  to {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+.collectible {
+  perspective: 1150px;
+  overflow: visible;
+  background: none;
+  border: 0;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.collectible:hover {
+  transform: none;
+}
+.collectible-inner {
+  position: relative;
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.collectible[data-flipped="true"] .collectible-inner {
+  transform: rotateY(180deg);
+}
+.collectible-front,
+.collectible-back {grid-area:1/1}
+.collectible-front,
+.collectible-back,
+.archive-card {
+  border-radius: 16px;
+  border: 1px solid #dcbafd62;
+  background: #171329;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.collectible-front {
+  min-height: 340px;
+  padding: 12px 12px 53px;
+}
+.collectible-front .project-art {
+  border-radius: 10px;
+}
+.collectible-front .art-index,
+.collectible-front .category-label {
+  display: none;
+}
+.collectible-title {
+  padding: 12px 9px 4px;
+}
+.collectible-title h3 {
+  color: #fff1ff;
+  font-size: 22px;
+}
+.collectible-title p {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #cdbbdf;
+}
+.collectible-back {
+  padding-bottom: 58px;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(145deg, #2c1d42, #111122 70%);
+}
+.collectible-flip {
+  z-index: 2;
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 8px 11px;
+  border: 1px solid #d2bcfd65;
+  background: #211833;
+  border-radius: 99px;
+  font-size: 12px;
+}
+.collectible-flip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.collectible [inert] {
+  pointer-events: none;
+}
+.collection-page > h1 {
+  font-size: clamp(42px, 7vw, 90px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  color: #fff2ff;
+}
+.collection-page > h1 em {
+  color: var(--accent);
+}
+.collection-page > p {
+  margin: 14px 0 36px;
+  color: #d4c8e4;
+  font-size: 15px;
+}
+.constellation {
+  position: relative;
+  min-height: 500px;
+  isolation: isolate;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at center, #53458970, transparent 65%), #0e0d1d;
+  border: 1px solid #d4c3ff30;
+  overflow: hidden;
+}
+.constellation::before,
+.constellation::after {
+  content: "";
+  position: absolute;
+  inset: 16% 9%;
+  transform: rotate(-25deg);
+  border: 1px solid #c4a5ff60;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.constellation::after {
+  inset: 25% 13%;
+  transform: rotate(31deg);
+  border-style: dashed;
+}
+.constellation-reading {
+  border: 1px solid #d2b1fd78;
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 38px);
+  background: linear-gradient(150deg, #302147, #15122b);
+}
+.constellation-reading h2 {
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.05;
+  color: #fff1ff;
+}
+.constellation-reading p {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e0d4ef;
+}
+.relay-station .contact-info h1 {
+  font-size: clamp(52px, 7vw, 102px);
+  line-height: 0.98;
+}
+.relay-station .contact-info h1 em {
+  display: block;
+}
+.relay-station[data-signal="sending"] .relay-signal b {
+  animation: relay-pulse 0.8s ease-in-out infinite alternate;
+}
+.relay-station[data-signal="sent"] .relay-signal b {
+  color: #cbffee;
+}
+@keyframes relay-pulse {
+  to {
+    opacity: 0.5;
+    transform: scale(1.45);
+  }
+}
+@media (max-width: 800px) {
+  .planet {
+    width: min(95%, 290px);
+  }
+}
+@media (max-width: 600px) {
+  .planet {
+    width: 95%;
+  }
+  .constellation {
+    min-height: 370px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collectible-inner {
+    transition: none;
+  }
+}
+[data-motion="off"] .planet-visual img,
+[data-motion="off"] .relay-signal b {
+  animation: none;
+}
+[data-motion="off"] .collectible-inner {
+  transition: none;
+}
+
+/* The universe is the navigation surface. No page chrome in the flight view. */
+.universe-shell {
+  height: 100svh;
+  overflow: hidden;
+  background: #02040b;
+}
+.universe {
+  position: relative;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: #02040b;
+}
+.universe-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.universe-canvas canvas {
+  touch-action: none;
+}
+.universe-invitation {
+  position: absolute;
+  top: 18%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+.universe-invitation h1 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  color: #edf0ff;
+}
+.universe-invitation h1 span {
+  display: inline-block;
+  position: relative;
+  padding-inline-end: 0.06em;
+  color: transparent;
+  background: linear-gradient(110deg, #c6a0ff, #e2e7ff 52%, #90cfdf);
+  background-clip: text;
+}
+.universe-invitation h1 span::after {
+  content: "";
+  position: absolute;
+  inset: 0.08em auto auto 100%;
+  width: 0.19em;
+  aspect-ratio: 1;
+  background: #b7d9f4;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+@media (forced-colors: active) {
+  .universe-invitation h1 span {
+    color: inherit;
+  }
+}
+.world-beacon {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 12px 25px;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px #02040b;
+  cursor: pointer;
+}
+.world-beacon span,
+.fallback-world small {
+  font: 8px monospace;
+  letter-spacing: 3px;
+  color: #a3b6d0;
+}
+.world-beacon strong {
+  font-family: Manrope, var(--font);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.6px;
+}
+.world-beacon i,
+.fallback-world i {
+  font: 9px monospace;
+  letter-spacing: 1px;
+  color: #8da0b8;
+  opacity: 0.8;
+}
+.world-beacon:hover strong {
+  color: #98e8f6;
+}
+.world-beacon.is-selected strong {
+  font-size: 18px;
+}
+.satellite-beacon {
+  --moon-lit: #c3d7e8; --moon-dark: #4a546c;
+  display:grid; justify-items:center; gap:5px; min-width:50px; min-height:48px;
+  padding:3px 6px; background:transparent; border:0; color:#f4f5ff;
+  font:600 13px/1.25 var(--font); cursor:pointer;
+}
+.satellite-beacon[data-moon="skills"] {--moon-lit:#d8c9f1;--moon-dark:#675779;}
+.satellite-beacon[data-moon="writing"] {--moon-lit:#f5d4a3;--moon-dark:#806b59;}
+.satellite-beacon[data-moon="contact"] {--moon-lit:#a6dbcb;--moon-dark:#425d69;}
+.satellite-beacon[data-moon="youtube"] {--moon-lit:#e6b8a5;--moon-dark:#715364;}
+.satellite-moon {
+  position:relative;width:clamp(16px,1.65vw,26px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(ellipse at 32% 31%,#211e323d 0 7%,#fffff955 9%,transparent 11%),
+    radial-gradient(ellipse at 56% 53%,#231f344d 0 9%,#ffffff3d 12%,transparent 14%),
+    radial-gradient(ellipse at 24% 67%,#24243266 0 5%,#efecff44 7%,transparent 9%),
+    radial-gradient(ellipse at 63% 22%,#45334b55 0 3%,transparent 6%),
+    radial-gradient(circle at 27% 25%,#fff8ef,var(--moon-lit) 25%,var(--moon-dark) 55%,#151727 79%,#080a15);
+  box-shadow:inset 1px 1px 2px #fff6,2px 4px 7px #0006,0 0 13px color-mix(in srgb,var(--moon-lit) 17%,transparent);
+  background-size:100% 100%;
+  transition:transform .2s ease;
+}
+.satellite-name {
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 3px #02020a, 0 1px 8px #02020a;
+}
+.orbital-beacon .satellite-beacon {
+  position: relative;
+  align-items: center;
+  gap: 0;
+}
+.orbital-beacon .satellite-name {
+  position: absolute;
+  top: calc(50% + clamp(12px, 1.15vw, 17px));
+  font-weight: 500;
+  color: #eef0f5;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.satellite-beacon:is(:hover, :focus-visible) .satellite-name { color: var(--moon-lit); }
+.satellite-beacon:focus-visible {outline:1px solid var(--moon-lit);outline-offset:4px;border-radius:8px;}
+.back-link {
+  position: absolute;
+  left: 40px;
+  top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 0;
+  color: #a9bbd1;
+  font: 500 12px/1.25 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.back-link svg {
+  width: 15px;
+  height: 15px;
+}
+.back-link:is(:hover, :focus-visible) {
+  color: #f4f7ff;
+}
+.flight-hint {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 7px;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 500 12px/1.25 var(--font);
+  color: #b6c3d8;
+}
+.flight-hint span {
+  font: 10px/1.3 ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  color: #8f9eb8;
+}
+.flight-zoom {
+  position: absolute;
+  right: 40px;
+  bottom: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.flight-zoom button,
+.universe-motion {
+  border: 0;
+  background: none;
+  padding: 10px;
+  color: #9cacc4;
+}
+.flight-zoom button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.flight-zoom button:hover {
+  color: #f1fbff;
+}
+.flight-zoom span {
+  width: 1px;
+  height: 14px;
+  background: #ffffff20;
+}
+.universe-motion {
+  position: fixed;
+  z-index: 25;
+  left: 30px;
+  bottom: 37px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font: 500 11px/1.3 var(--font);
+}
+.universe-motion:hover {
+  color: white;
+}
+.universe-fallback {
+  position: absolute;
+  inset: 0;
+  background: url("/images/galaxy-orbit.webp") center/cover;
+}
+.fallback-planets {
+  position: absolute;
+  inset: 27% 10% 20%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10%;
+}
+.fallback-world {
+  display: grid;
+  justify-items: center;
+  background: none;
+  border: 0;
+  max-width: 40%;
+}
+.fallback-world img {
+  width: 100%;
+  height: auto;
+}
+.fallback-world strong {
+  font-family: Manrope, var(--font);
+  font-size: 22px;
+  font-weight: 400;
+}
+.fallback-satellites {
+  position: absolute;
+  bottom: 17%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.space-noscript {
+  position: absolute;
+  bottom: 110px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.destination-shell {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 85% 0, #142038, #05080e 65%);
+  padding-top: 80px;
+}
+.destination-shell .universe-motion {
+  background: #05080ee6;
+  border-radius: 20px;
+}
+@media (max-width: 700px) {
+  .universe-invitation {
+    top: 19%;
+  }
+  .world-beacon {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .world-beacon strong {
+    font-size: 17px;
+  }
+  .world-beacon span,
+  .fallback-world small {
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+  .world-beacon i,
+  .fallback-world i {
+    font-size: 8px;
+  }
+    .satellite-beacon {
+    font-size: 11px;
+    padding: 5px 8px 5px 5px;
+    gap: 6px;
+  }
+  .flight-hint {
+    bottom: 76px;
+    font-size: 11px;
+  }
+  .flight-hint span {
+    font-size: 9px;
+  }
+  .flight-zoom {
+    right: 20px;
+    bottom: 20px;
+    gap: 2px;
+  }
+  .universe-motion {
+    left: 10px;
+    bottom: 20px;
+    font-size: 10px;
+  }
+  .back-link {
+    left: 20px;
+    top: 16px;
+  }
+  .fallback-world strong {
+    font-size: 16px;
+  }
+  .fallback-satellites {
+    gap: 8px;
+  }
+}
+
+/* Moon titles: a labelled pill with a dot in the moon's own colour. */
+.satellite-beacon { --moon-dot: #f2c98f; }
+.satellite-beacon[data-moon="skills"] { --moon-dot: #e4e6ee; }
+.satellite-beacon[data-moon="contact"] { --moon-dot: #8fe3ea; }
+.satellite-beacon[data-moon="writing"] { --moon-dot: #f4a9c0; }
+.satellite-beacon[data-moon="youtube"] { --moon-dot: #bcb2ff; }
+.satellite-beacon .satellite-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid #aebce03d;
+  border-radius: 20px;
+  background: #0a0f1fd9;
+  font: 600 13px/1.2 var(--font);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.satellite-name::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moon-dot);
+  box-shadow: 0 0 8px var(--moon-dot);
+}
+.satellite-beacon:is(:hover, :focus-visible) .satellite-name {
+  border-color: var(--moon-dot);
+  color: #fff;
+}

@@ -17,12 +17,14 @@ No hosting service, database, cloud build or paid asset is required. The deliver
 
 ## Structure
 
-- app: server-rendered routes and the contact server action.
-- components/site: shared layout, identity state, page interactions and a lazily loaded Three.js scene.
-- lib/portfolio.ts: project, video, social and capability content.
-- lib/contact-validation.ts: shared contact contracts and validation.
-- services/contact/sendMessage.ts: server-only adapter for the existing delivery service.
-- styles/site.css: design tokens, responsive layouts and motion fallbacks.
+- `app/` defines routes, API handlers, and the contact server action.
+- `components/shell/` owns the shared layout, identity, and motion preferences.
+- `components/galaxy/` owns orbit navigation, the camera, and shared 3D rendering.
+- `components/contact/` and `components/skills/` own their destination views, interaction state, and close-up 3D scenes.
+- `components/projects/` owns the cards and catalog. `components/feeds/` presents Medium and YouTube content.
+- `lib/catalog/` contains portfolio content. `lib/feeds/` handles upstream feeds. `lib/contact/` defines the contact contract.
+- `services/contact/` owns server-side message delivery and rate limiting.
+- `styles/` contains shared styles. Contact and Skills keep their styles alongside their components.
 - tests: unit, contact interaction and Playwright browser coverage.
 
 The identity query is world=anas or world=muzvn00. Anas is the default. Internal navigation preserves the choice, and explicit identity links override it. The server resolves the initial world before rendering; content also works without JavaScript.
@@ -68,7 +70,7 @@ Manrope and Cinzel are self-hosted with their SIL Open Font License notices in p
 
 The project catalog distinguishes public libraries, the VS Code theme and Codex skill from Google Play applications and professional experience. Inaccessible mobile source repositories are not presented as public source links. The old Hijaby listing uses the current ILM application ID and is not duplicated.
 
-YouTube embeds are privacy-enhanced and load only after activation. The site includes no autoplay, analytics, live GitHub statistics or visitor-time GitHub API dependency.
+Gameplay and Writing read the public Muzvn00 YouTube feed and Anas Masti Medium feed on the server. Both feeds are cached for one hour and revalidated on demand. New public uploads and posts appear without a site rebuild. The YouTube thumbnails load from YouTube's image CDN, and privacy-enhanced players load only after activation. If the upload feed is unavailable, Gameplay shows the locally bundled featured videos. The site includes no autoplay, analytics, live GitHub statistics or visitor-time GitHub API dependency.
 
 ## Deployment
 

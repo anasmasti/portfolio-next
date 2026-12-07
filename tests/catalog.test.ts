@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
-import { projects, videos, parseWorld } from "../lib/portfolio";
+import { projects } from "../lib/catalog/projects";
+import { videos } from "../lib/catalog/videos";
+import { parseWorld } from "../lib/catalog/world";
 it("has unique projects and real destinations without duplicate ILM/Hijaby entries", () => {
   expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
   expect(projects.filter((p) => p.category === "Mobile Apps")).toHaveLength(3);

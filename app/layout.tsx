@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { type ReactNode } from "react";
 import { connection } from "next/server";
 import "../styles/site.css";
-import WorldProvider from "../components/site/WorldProvider";
-import Shell from "../components/site/Shell";
+import WorldProvider from "../components/shell/WorldProvider";
+import Shell from "../components/shell/Shell";
 export const metadata: Metadata = {
   metadataBase: new URL("https://anasmasti.com"),
   title: {

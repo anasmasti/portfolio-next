@@ -3,8 +3,8 @@ import {
   normalizeContactFormData,
   validateContactData,
   type ContactState,
-} from "../../lib/contact-validation";
-import { allowContact } from "../../lib/contact-rate-limit";
+} from "../../lib/contact/contact-validation";
+import { allowContact } from "../../services/contact/contact-rate-limit";
 import { createHash } from "node:crypto";
 import sendContactMessage from "../../services/contact/sendMessage";
 const limited: ContactState = {

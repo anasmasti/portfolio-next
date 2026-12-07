@@ -2,25 +2,22 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 const action = vi.hoisted(() => vi.fn());
 vi.mock("../app/actions/contact", () => ({ submitContact: action }));
-import ContactPanel from "../components/site/ContactPanel";
+import ContactPanel from "../components/contact/ContactPanel";
 beforeEach(() => {
   action.mockReset();
 });
-it("tunes the receiver by dial and preset, and wraps back to GitHub", () => {
+it("provides direct links and exposes the Discord handle if copying fails", async () => {
   render(<ContactPanel />);
-  const dial = screen.getByRole("button", { name: "Tune next channel" });
-  fireEvent.click(dial);
-  expect(screen.getByRole("link", { name: "Open LinkedIn" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
     "href",
     "https://www.linkedin.com/in/anasmasti/"
   );
-  fireEvent.click(screen.getByRole("button", { name: "Tune Discord" }));
-  expect(screen.getByRole("button", { name: "Copy handle" })).toBeVisible();
-  fireEvent.click(dial);
-  expect(screen.getByRole("link", { name: "Open GitHub" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/anasmasti"
   );
+  fireEvent.click(screen.getByRole("button", { name: "Copy Discord handle" }));
+  expect(await screen.findByText("Discord handle: muzvn00")).toBeVisible();
 });
 function fillForm() {
   fireEvent.change(screen.getByLabelText("First name"), {
@@ -29,12 +26,10 @@ function fillForm() {
   fireEvent.change(screen.getByLabelText("Last name"), {
     target: { value: "Lovelace" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Set reply address" }));
   fireEvent.change(screen.getByLabelText("Email address"), {
     target: { value: "test@example.com" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Write message" }));
-  fireEvent.change(screen.getByLabelText("What are you thinking?"), {
+  fireEvent.change(screen.getByLabelText("Message"), {
     target: { value: "A thoughtful project idea." },
   });
 }
@@ -49,14 +44,15 @@ it("shows pending and success only after the mocked action completes", async () 
   render(<ContactPanel />);
   fillForm();
   fireEvent.submit(
-    screen.getByRole("button", { name: "Launch message" }).closest("form")!
+    screen.getByRole("button", { name: "Send message" }).closest("form")!
   );
   await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Launching…" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Sending…" })).toBeDisabled()
   );
-  expect(screen.getByLabelText("What are you thinking?")).toHaveAttribute("readonly");
+  expect(screen.getByLabelText("Message")).toHaveAttribute("readonly");
   resolve({ ok: true, message: "Message sent." });
   await waitFor(() => expect(screen.getByText("Message sent.")).toBeVisible());
+  expect(screen.getByLabelText("Message")).toHaveValue("");
 });
 it("keeps a failed message available for retry", async () => {
   action.mockResolvedValue({
@@ -66,29 +62,29 @@ it("keeps a failed message available for retry", async () => {
   render(<ContactPanel />);
   fillForm();
   fireEvent.submit(
-    screen.getByRole("button", { name: "Launch message" }).closest("form")!
+    screen.getByRole("button", { name: "Send message" }).closest("form")!
   );
   await waitFor(() =>
     expect(
       screen.getByText("Delivery unavailable. Please try again.")
     ).toBeVisible()
   );
-  expect(screen.getByLabelText("What are you thinking?")).toHaveValue(
+  expect(screen.getByLabelText("Message")).toHaveValue(
     "A thoughtful project idea."
   );
-  expect(screen.getByRole("button", { name: "Launch message" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
 });
 it("recovers from a rejected network action without losing the message", async () => {
   action.mockRejectedValue(new Error("Network unavailable"));
   render(<ContactPanel />);
   fillForm();
   fireEvent.submit(
-    screen.getByRole("button", { name: "Launch message" }).closest("form")!
+    screen.getByRole("button", { name: "Send message" }).closest("form")!
   );
   await waitFor(() =>
     expect(screen.getByText(/connection was interrupted/)).toBeVisible()
   );
-  expect(screen.getByLabelText("What are you thinking?")).toHaveValue(
+  expect(screen.getByLabelText("Message")).toHaveValue(
     "A thoughtful project idea."
   );
 });

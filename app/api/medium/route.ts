@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
-import { fetchMediumPosts } from "../../../lib/medium";
+import { fetchMediumPosts } from "../../../lib/feeds/medium";
 
 export async function GET() {
-  const posts = await fetchMediumPosts();
-
-  return NextResponse.json({ posts }, { status: 200 });
+  try {
+    return Response.json({ posts: await fetchMediumPosts() });
+  } catch {
+    return Response.json({ posts: [] }, { status: 503 });
+  }
 }
