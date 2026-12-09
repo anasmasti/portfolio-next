@@ -8,11 +8,20 @@ export const locations: Record<World, [number, number, number]> = {
 export const worldLight = { anas: "#956cbe", muzvn00: "#96adc2" };
 
 export const planetRadius = 1.45;
+// The plane the moons orbit in. Muzvn00's follows the planet's own rings.
+export const orbitPlane: Record<World, [number, number, number]> = {
+  anas: [0.4 - Math.PI / 2, 0, 0],
+  muzvn00: [-1.13, 0.2, 0.3],
+};
 export const lightDirection = new Vector3(-0.62, 0.46, 0.63).normalize();
-export function focusedOrbitDistance(width: number, height: number) {
-  return width < 700
-    ? 22 * Math.max(1, height / (2.5 * Math.max(1, width - 80)))
-    : 11;
+/** How far above and behind its planet the camera rests in orbit. */
+export function focusedOrbitCamera(width: number, height: number) {
+  // Pulls back on tall screens so the outermost orbit still fits, and rises
+  // there so the rings open up instead of crowding the planet.
+  const distance = Math.max(11, (13.2 * height) / Math.max(1, width));
+  return height > width
+    ? { lift: distance * 0.65, back: distance * 0.8 }
+    : { lift: 3.8, back: distance };
 }
 
 export function landingNormal(

@@ -15,9 +15,10 @@ import {
 import { loadRelay } from "./relay-model";
 import type { Coordinates } from "../galaxy/scene-types";
 import type { World } from "../../lib/catalog/world";
-import { relayChannels, type Relay } from "./useRelay";
+import { relayTone, type Relay } from "./useRelay";
+import Comet from "./Comet";
 import {
-  focusedOrbitDistance,
+  focusedOrbitCamera,
   lightDirection,
   relayOffset,
   relayRotation,
@@ -25,8 +26,27 @@ import {
 } from "../galaxy/galaxy-layout";
 
 const flightLength = 1.6;
-const pulseLength = 1.05;
+// How long the dish holds its transmitting pose after a delivery.
+const pulseLength = 1.6;
 const up = new Vector3(0, 1, 0);
+// Where the camera rests once docked.
+function dockedPose(
+  dock: Vector3,
+  narrow: boolean,
+  aspect: number,
+  eye: Vector3,
+  aim: Vector3
+) {
+  const distance = narrow ? 0.77 : 0.55;
+  eye.set(-0.052, narrow ? 0.038 : 0.087, distance).add(dock);
+  aim
+    .set(
+      narrow ? 0 : distance * aspect * 0.183,
+      narrow ? -distance * 0.248 : 0.025,
+      0
+    )
+    .add(dock);
+}
 type RelaySceneProps = {
   world: World;
   center: Coordinates;
@@ -53,7 +73,6 @@ function Dock({
   reportReturn,
   returning,
   motion,
-  low,
 }: RelaySceneProps & { asset: Group }) {
   const { get, invalidate, size } = useThree();
   const { reportFlight, reset, signal } = relay;
@@ -67,7 +86,6 @@ function Dock({
       moon,
       dish: model.getObjectByName("DishPivot")!,
       origin: model.getObjectByName("SignalOrigin")!,
-      aim: model.getObjectByName("SignalAim")!,
       dock: moon.clone().add(new Vector3(...relayOffset)),
     };
   }, [asset, center]);
@@ -88,9 +106,18 @@ function Dock({
   });
   const mount = useRef<Group>(null);
   const indicators = useRef<Array<MeshBasicMaterial | null>>([]);
-  const pulse = useRef<Group>(null);
-  const flare = useRef<MeshBasicMaterial>(null);
-  const glow = useRef<MeshBasicMaterial>(null);
+  const rest = useMemo(() => {
+    const eye = new Vector3();
+    const aim = new Vector3();
+    dockedPose(
+      rig.dock,
+      narrow,
+      size.width / Math.max(size.height, 1),
+      eye,
+      aim
+    );
+    return { eye, aim };
+  }, [rig, narrow, size]);
   const working = useRef({
     eye: new Vector3(),
     aim: new Vector3(),
@@ -102,6 +129,22 @@ function Dock({
 
   useLayoutEffect(hidePreview, [hidePreview]);
 
+  // Compile the shaders in parallel before the first frame, so the page does
+  // not freeze while the driver builds them one by one.
+  const [compiled, setCompiled] = useState(false);
+  useEffect(() => {
+    if (compiled) return;
+    let current = true;
+    const { gl, scene, camera } = get();
+    const done = () => {
+      if (current) setCompiled(true);
+    };
+    gl.compileAsync(rig.model, camera, scene).then(done, done);
+    return () => {
+      current = false;
+    };
+  }, [compiled, get, rig]);
+
   useLayoutEffect(() => {
     const { camera: raw, size } = get();
     const camera = raw as PerspectiveCamera;
@@ -111,11 +154,8 @@ function Dock({
     state.origin.copy(camera.position);
     state.rotation.copy(camera.quaternion);
     if (direct) {
-      state.origin.set(
-        parent[0],
-        parent[1] + 3.8,
-        parent[2] + focusedOrbitDistance(size.width, size.height)
-      );
+      const { lift, back } = focusedOrbitCamera(size.width, size.height);
+      state.origin.set(parent[0], parent[1] + lift, parent[2] + back);
       state.rotation.setFromRotationMatrix(
         new Matrix4().lookAt(state.origin, new Vector3(...parent), up)
       );
@@ -169,18 +209,13 @@ function Dock({
     const u = state.age / flightLength;
     if (returning) reportReturn(u);
     const { eye, aim, bend, matrix, rotation, ray } = working.current;
-    const distance = narrow ? 0.77 : 0.55;
-    const aspect = size.width / Math.max(size.height, 1);
-    eye.copy(rig.dock).add(ray.set(-0.052, narrow ? 0.038 : 0.087, distance));
-    aim
-      .copy(rig.dock)
-      .add(
-        ray.set(
-          narrow ? 0 : distance * aspect * 0.183,
-          narrow ? -distance * 0.248 : 0.025,
-          0
-        )
-      );
+    dockedPose(
+      rig.dock,
+      narrow,
+      size.width / Math.max(size.height, 1),
+      eye,
+      aim
+    );
 
     const t = MathUtils.smootherstep(u, 0, 1);
     const drift = (Math.exp(4 * (1 - t)) - 1) / (Math.exp(4) - 1);
@@ -242,7 +277,7 @@ function Dock({
       material?.color.set(
         (signal.completedChannels & (1 << i)) !== 0 ||
           (flash > 0.25 && i === signal.channel)
-          ? relayChannels[i].color
+          ? relayTone[world]
           : "#283837"
       );
     });
@@ -250,7 +285,7 @@ function Dock({
     tx.heading = motion ? MathUtils.damp(tx.heading, heading, 7, dt) : heading;
     tx.tilt = motion ? MathUtils.damp(tx.tilt, tilt, 7, dt) : tilt;
     rig.dish.rotation.set(tx.tilt, tx.heading, 0.025);
-    if (u === 1 && !returning) {
+    if (u === 1 && !returning && compiled) {
       rig.origin.getWorldPosition(eye).project(camera);
       relay.project((eye.x + 1) / 2, (1 - eye.y) / 2, get().gl.domElement);
       if (!state.docked) {
@@ -259,25 +294,6 @@ function Dock({
       }
     } else {
       state.docked = false;
-    }
-    if (pulse.current) {
-      const travel = MathUtils.clamp(
-        (tx.age - 0.19) / (pulseLength - 0.19),
-        0,
-        1
-      );
-      pulse.current.visible = tx.age > 0.19 && tx.age < pulseLength;
-      if (pulse.current.visible) {
-        rig.origin.getWorldPosition(eye);
-        rig.aim.getWorldPosition(ray).sub(eye).normalize();
-        pulse.current.position.copy(eye).addScaledVector(ray, 0.25 * travel);
-        pulse.current.quaternion.setFromUnitVectors(up, ray);
-        pulse.current.scale.setScalar(1 + travel * 0.38);
-      }
-      const opacity =
-        (1 - travel) ** 0.8 * MathUtils.smoothstep(travel, 0, 0.12);
-      if (flare.current) flare.current.opacity = opacity;
-      if (glow.current) glow.current.opacity = opacity * 0.38;
     }
     if (
       u < 1 ||
@@ -297,18 +313,19 @@ function Dock({
         rotation={relayRotation}
         scale={relayScale}
       >
-        <primitive object={rig.model} dispose={null} />
-        {[0, 1, 2].map((i) => (
-          <mesh key={i} position={[-0.42 + 0.17 * i, -0.05, 0.69]}>
-            <boxGeometry args={[0.09, 0.14, 0.026]} />
-            <meshBasicMaterial
-              ref={(m) => {
-                indicators.current[i] = m;
-              }}
-              toneMapped={false}
-            />
-          </mesh>
-        ))}
+        {compiled && <primitive object={rig.model} dispose={null} />}
+        {compiled &&
+          [0, 1, 2].map((i) => (
+            <mesh key={i} position={[-0.42 + 0.17 * i, -0.05, 0.69]}>
+              <boxGeometry args={[0.09, 0.14, 0.026]} />
+              <meshBasicMaterial
+                ref={(m) => {
+                  indicators.current[i] = m;
+                }}
+                toneMapped={false}
+              />
+            </mesh>
+          ))}
       </group>
       <hemisphereLight args={["#c7dcdf", "#253134", 1.34]} />
       <directionalLight
@@ -317,30 +334,14 @@ function Dock({
         color="#ffefd8"
       />
       <directionalLight position={[3, 1, -5]} intensity={1.7} color="#62bfbb" />
-      <group ref={pulse} visible={false}>
-        <mesh>
-          <cylinderGeometry args={[0.0015, 0.0008, 0.052, 8]} />
-          <meshBasicMaterial
-            ref={flare}
-            color="#ddfff5"
-            transparent
-            depthWrite={false}
-            toneMapped={false}
-          />
-        </mesh>
-        {!low && (
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.007, 0.0008, 8, 26]} />
-            <meshBasicMaterial
-              ref={glow}
-              color="#5fffdb"
-              transparent
-              depthWrite={false}
-              toneMapped={false}
-            />
-          </mesh>
-        )}
-      </group>
+      <Comet
+        source={rig.origin}
+        eye={rest.eye}
+        aim={rest.aim}
+        tone={relayTone[world]}
+        receipt={receipt}
+        motion={motion}
+      />
     </>
   );
 }

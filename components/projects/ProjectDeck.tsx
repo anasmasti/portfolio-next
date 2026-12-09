@@ -9,6 +9,7 @@ import {
   type Category,
 } from "../../lib/catalog/projects";
 import { ProjectCard } from "./ProjectCard";
+import MoonTitle from "../shell/MoonTitle";
 export default function ProjectDeck() {
   const [category, setCategory] = useState<Category>("All");
   const [index, setIndex] = useState(0);
@@ -22,7 +23,7 @@ export default function ProjectDeck() {
   return (
     <div className="artifact-world">
       <div className="deck-intro">
-        <h1>Projects</h1>
+        <MoonTitle name="Projects" />
         <div className="deck-filters" role="group" aria-label="Filter projects">
           {categories.map((c) => (
             <button

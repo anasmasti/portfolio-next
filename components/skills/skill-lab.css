@@ -15,7 +15,8 @@
 :is(.universe-shell, .destination-shell):has(
     .expedition,
     .universe[data-flight="returning"]
-  ) > .universe-motion {
+  )
+  > .universe-motion {
   position: absolute;
   top: 28px;
   right: max(16px, 5vw);
@@ -67,16 +68,6 @@
   color: white;
   text-shadow: 0 2px 14px #090b17;
   pointer-events: none;
-}
-.expedition-heading h1 {
-  margin: 0;
-  font: var(--destination-title);
-  letter-spacing: -0.045em;
-}
-.expedition-heading p {
-  margin: 8px 0 0;
-  color: #c1c9dc;
-  font-size: clamp(12px, 1vw, 14px);
 }
 .expedition-targets {
   pointer-events: none;
@@ -160,90 +151,274 @@
   justify-content: center;
 }
 .cargo-manifest {
-  color: var(--lab-text);
-  background: #101723;
-  border: 1px solid #566477;
-  border-top: 3px solid var(--signal);
-  width: min(470px, calc(100vw - 32px));
-  max-height: calc(100svh - 50px);
+  --frame-hi: #eef1ff;
+  --frame: #9aa8e0;
+  --frame-lo: #2a3258;
+  margin: auto max(24px, 4vw) auto auto;
+  width: min(372px, 40vw);
+  max-height: 88svh;
   padding: 0;
-  border-radius: 12px;
-  box-shadow: 0 18px 90px #010511bb;
-  overflow: auto;
+  border: 0;
+  color: var(--lab-text);
+  background: transparent;
+  overflow: visible;
+  perspective: 1000px;
+}
+.cargo-manifest[data-kind="star"] {
+  --frame-hi: #e6fbff;
+  --frame: #90cfdf;
+  --frame-lo: #1d4656;
+}
+.cargo-manifest[data-kind="astral"] {
+  --frame-hi: #fff0d0;
+  --frame: #e6cc98;
+  --frame-lo: #4d3163;
+}
+.cargo-manifest[data-kind="nebula"] {
+  --frame-hi: #f1e6ff;
+  --frame: #c6a0ff;
+  --frame-lo: #2c1d52;
+}
+.cargo-manifest[data-kind="pirate"] {
+  --frame-hi: #f5d4a3;
+  --frame: #8a8099;
+  --frame-lo: #211b2b;
 }
 .cargo-manifest::backdrop {
-  background: #020711a3;
+  background: linear-gradient(90deg, transparent 34%, #02030a66 68%, #02030a99);
 }
+/* The card: a dark face inside a forged metal frame in the chest's colours. */
 .manifest-content {
   position: relative;
-  padding: clamp(20px, 3vw, 32px);
+  max-height: 88svh;
+  overflow: auto;
+  padding: 12px 12px 14px;
+  border: 7px solid transparent;
+  border-radius: 18px;
   background:
-    radial-gradient(ellipse at 0 0, #283445, transparent 60%), #101723;
+    linear-gradient(#0b0d17, #0a0b14) padding-box,
+    linear-gradient(
+        150deg,
+        var(--frame-hi),
+        var(--frame) 20%,
+        var(--frame-lo) 46%,
+        var(--frame) 70%,
+        var(--frame-hi) 88%,
+        var(--frame)
+      )
+      border-box;
+  outline: 1px solid #ffffff1a;
+  outline-offset: -4px;
+  box-shadow: 0 28px 60px -18px #000000d9;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.3s ease-out;
+  scrollbar-width: thin;
+  scrollbar-color: var(--frame-lo) transparent;
 }
-.manifest-content > h2 {
-  font: 600 clamp(24px, 2.7vw, 35px) / 1.15 var(--font);
-  letter-spacing: -0.045em;
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 44px 10px 0;
+}
+.card-head > h2 {
   margin: 0;
-  padding-right: 36px;
+  font: 680 clamp(19px, 1.7vw, 23px) / 1.15 var(--font);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.card-number {
+  order: -1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--frame-hi),
+    var(--frame) 55%,
+    var(--frame-lo)
+  );
+  box-shadow:
+    inset 0 -2px 0 #00000059,
+    0 0 0 2px #0b0d17,
+    0 0 0 3px var(--frame-lo);
+  color: #15120d;
+  font: 750 13px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
 }
 .manifest-close {
   position: absolute;
+  z-index: 2;
   right: 10px;
   top: 10px;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  background: transparent;
-  border: 0;
-  color: #d3dbe5;
-  font-size: 20px;
+  border-radius: 50%;
+  background: #ffffff0a;
+  border: 1px solid #ffffff1f;
+  color: #d3d8ee;
+  font-size: 17px;
   cursor: pointer;
 }
+.manifest-close:hover {
+  background: #ffffff1a;
+}
+.card-art {
+  position: relative;
+  margin: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid var(--frame-lo);
+  box-shadow: 0 0 0 1px var(--frame);
+  background: #070914;
+}
+.card-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 19 / 12;
+  object-fit: cover;
+}
+/* A band of light that follows the pointer across the art, like foil. */
+.card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    #ffffff2e 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: var(--shine, 140%) 0;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.card-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in oklab, var(--frame) 45%, transparent);
+  background: color-mix(in oklab, var(--frame-lo) 40%, #0b0d17);
+  color: #c9cee2;
+  font-size: 12.5px;
+  font-style: italic;
+}
+.card-type span {
+  color: var(--frame-hi);
+  font-style: normal;
+  font-weight: 650;
+}
+.manifest-content > .card-text {
+  margin: 12px 2px 0;
+  color: #c3c8de;
+}
 .manifest-content .bench-patch {
-  margin-top: 24px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #ffffff0f;
+  background: #05060d;
+}
+.manifest-content .bench-patch h3 {
+  color: #8f97b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.manifest-content .bench-tools button {
+  border-color: #ffffff14;
+  background: #12142a;
+  color: #b9bfd8;
+  border-radius: 6px;
+}
+.manifest-content .bench-tools button:hover {
+  color: #fff;
+  border-color: color-mix(in oklab, var(--signal) 60%, transparent);
+}
+.manifest-content .bench-tools button[aria-pressed="true"] {
+  border-color: var(--signal);
+  background: color-mix(in oklab, var(--signal) 22%, #0b0c18);
+  color: #fff;
+}
+.manifest-content .bench-projects a {
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 0;
+  border-bottom: 1px solid #ffffff0d;
+  color: #e6e8f7;
+}
+.manifest-content .bench-projects a:last-child {
+  border-bottom: 0;
+}
+.manifest-content .bench-projects a svg {
+  color: var(--signal);
 }
 .manifest-demo {
-  border-top: 1px solid var(--lab-line);
-  margin-top: 20px;
-  padding-top: 12px;
+  margin-top: 14px;
 }
 .manifest-demo h3 {
   margin: 14px 0 5px;
 }
 .demo-trigger {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 8px 0;
+  padding: 9px 14px;
   min-height: 44px;
-  background: none;
-  color: var(--signal);
-  border: 0;
+  border-radius: 9px;
+  border: 1px solid var(--frame);
+  background: color-mix(in oklab, var(--frame-lo) 55%, #0b0d17);
+  color: var(--frame-hi);
   font: inherit;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
 }
-
-.cargo-manifest[open] {
-  margin: auto max(24px, 4vw) auto auto;
-  width: min(380px, 38vw);
-  max-height: 82svh;
-  border-radius: 7px;
-  border-top: 2px solid var(--signal);
-  box-shadow: 0 16px 60px #03060b75;
+.demo-trigger:hover {
+  background: color-mix(in oklab, var(--frame-lo) 80%, #0b0d17);
 }
-.cargo-manifest::backdrop {
-  background: linear-gradient(90deg, transparent 34%, #04071136 68%, #04071055);
+@media (prefers-reduced-motion: no-preference) {
+  .cargo-manifest[open] .manifest-content {
+    animation: card-deal 0.6s cubic-bezier(0.2, 0.8, 0.25, 1.08) backwards;
+  }
 }
-.manifest-content {
-  background: linear-gradient(145deg, #1f2529fa, #101518);
+@media (prefers-reduced-motion: reduce) {
+  .manifest-content {
+    transform: none;
+  }
+}
+/* Dealt from the chest: the card turns face up as it arrives. */
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: translateY(48px) rotateY(-80deg) scale(0.86);
+  }
+  45% {
+    opacity: 1;
+  }
 }
 @media (max-aspect-ratio: 9/10), (max-width: 660px) {
   .cargo-manifest[open] {
     width: calc(100% - 20px);
     max-height: 47svh;
     margin: auto auto max(10px, env(safe-area-inset-bottom));
+  }
+  .manifest-content {
+    max-height: 47svh;
+  }
+  .card-art img {
+    aspect-ratio: 21 / 9;
   }
   .cargo-manifest::backdrop {
     background: linear-gradient(transparent 40%, #070b1544);

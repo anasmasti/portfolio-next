@@ -3,11 +3,11 @@
 import { useCallback, useRef, useState } from "react";
 import type { World } from "../../lib/catalog/world";
 
-export const relayChannels = [
-  { label: "Name", field: "first_name", color: "#a2e5ce" },
-  { label: "Email", field: "email", color: "#a4caff" },
-  { label: "Message", field: "message", color: "#f5ce91" },
-] as const;
+/** Each world's Contact moon sets the page's one colour. */
+export const relayTone: Record<World, string> = {
+  anas: "#9fdfe8",
+  muzvn00: "#b9d2f6",
+};
 
 export type Signal = {
   phase: "idle" | "sending" | "sent" | "failed";

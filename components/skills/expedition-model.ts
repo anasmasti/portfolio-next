@@ -1,20 +1,21 @@
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { createGltfLoader } from "../../lib/gltf-loader";
 import { capabilities } from "../../lib/catalog/skills";
 import type { Group } from "three";
+import { chestKinds } from "./chest-kinds";
 let pending: Promise<Group> | undefined;
 export function loadEquipment() {
-  return (pending ??= new GLTFLoader()
-    .loadAsync("/models/expedition-case.glb")
+  return (pending ??= createGltfLoader()
+    .loadAsync("/models/loot-chest.glb")
     .then((asset) => {
       for (const name of [
-        "Chassis",
-        "HingedLid",
-        "LatchLeft",
-        "LatchRight",
+        ...chestKinds.flatMap((kind) => [
+          "Chassis_" + kind,
+          "HingedLid_" + kind,
+        ]),
         ...capabilities.map(({ id }) => "Payload_" + id),
       ]) {
         if (!asset.scene.getObjectByName(name))
-          throw Error("Incomplete expedition case: " + name);
+          throw Error("Incomplete loot chest: " + name);
       }
       return asset.scene;
     })

@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { FiRadio } from "react-icons/fi";
 import type { Relay } from "./useRelay";
 export default function RelaySteering({
   relay,
@@ -16,6 +15,7 @@ export default function RelaySteering({
       type="button"
       className="relay-steer"
       aria-label="Project the contact form. Drag or use left and right arrow keys to rotate the relay."
+      title="Drag to turn the satellite. Click to replay its signal."
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         drag.current = {
@@ -46,10 +46,6 @@ export default function RelaySteering({
         e.preventDefault();
         relay.setBearing((v) => v + (e.key === "ArrowLeft" ? -0.18 : 0.18));
       }}
-    >
-      <span>
-        <FiRadio aria-hidden="true" /> Replay signal
-      </span>
-    </button>
+    />
   );
 }

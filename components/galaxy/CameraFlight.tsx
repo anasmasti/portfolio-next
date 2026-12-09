@@ -5,11 +5,11 @@ import type { OrbitControls as Controls } from "three-stdlib";
 import type { World } from "../../lib/catalog/world";
 import type { Destination } from "../../lib/destinations";
 import type { Coordinates } from "./scene-types";
-import { locations, focusedOrbitDistance } from "./galaxy-layout";
+import { locations, focusedOrbitCamera } from "./galaxy-layout";
 import type { MoonApproach } from "./moon-approach";
 export default function CameraFlight({
   consumeReturn,
-  projectMoon,
+  closeUpMoon,
   focus,
   moonApproach,
   approachCenter,
@@ -21,7 +21,7 @@ export default function CameraFlight({
   focus: World | null;
   moonApproach?: MoonApproach;
   approachCenter?: Coordinates;
-  projectMoon: Coordinates;
+  closeUpMoon: Coordinates;
   controls: React.RefObject<Controls | null>;
   motion: boolean;
   scene: Destination | null;
@@ -69,20 +69,23 @@ export default function CameraFlight({
       return;
     }
     const p = focus ? locations[focus] : [0, 0, 0];
-    // Leave room for the satellite buttons on tall, narrow screens.
-    const distance = focus
-      ? focusedOrbitDistance(size.width, size.height)
-      : Math.max(20, (18 * size.height) / size.width);
+    const { lift, back } = focus
+      ? focusedOrbitCamera(size.width, size.height)
+      : { lift: 8, back: Math.max(20, (18 * size.height) / size.width) };
     target.set(...(p as [number, number, number]));
-    destination.set(p[0], p[1] + (focus ? 3.8 : 8), p[2] + distance);
-    if (scene === "projects") {
+    destination.set(p[0], p[1] + lift, p[2] + back);
+    if (scene === "projects" || scene === "about") {
       const aspect = size.width / Math.max(1, size.height);
+      // About moves in closer; on a phone its moon sits above the text.
+      const near = scene === "about" ? 0.62 : 1;
+      const phone = scene === "about" && size.width < 700;
+      const drop = phone ? 0.6 : 0.34;
       target.set(
-        projectMoon[0] + Math.min(0.68, aspect * 0.32),
-        projectMoon[1] - 0.34,
-        projectMoon[2]
+        closeUpMoon[0] + (phone ? 0 : Math.min(0.68, aspect * 0.32) * near),
+        closeUpMoon[1] - drop * near,
+        closeUpMoon[2]
       );
-      destination.copy(target).add(new Vector3(0, 0.26, 2.65));
+      destination.set(0, 0.26, 2.65).multiplyScalar(near).add(target);
     } else if (scene && focus) {
       const shift = 2.2;
       target.set(p[0] + (size.width < 700 ? 0 : shift), p[1], p[2]);
@@ -102,7 +105,7 @@ export default function CameraFlight({
     invalidate();
   }, [
     consumeReturn,
-    projectMoon,
+    closeUpMoon,
     focus,
     size.width,
     size.height,

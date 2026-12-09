@@ -7,12 +7,14 @@ const nextConfig = {
     const production = process.env.NODE_ENV === "production";
     const policy = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'" +
+      // wasm-unsafe-eval lets the Draco model decoder compile its WebAssembly.
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" +
         (production ? "" : " 'unsafe-eval'"),
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://cdn-images-1.medium.com https://i.ytimg.com",
       "font-src 'self' data:",
-      "connect-src 'self'" +
+      // blob: lets the 3D model loader read its embedded textures.
+      "connect-src 'self' blob:" +
         (production ? "" : " ws://localhost:* ws://127.0.0.1:*"),
       "worker-src 'self' blob:",
       "frame-src https://www.youtube-nocookie.com",

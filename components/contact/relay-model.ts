@@ -1,9 +1,9 @@
 import type { Group } from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { createGltfLoader } from "../../lib/gltf-loader";
 let equipment: Promise<Group> | undefined;
 
 export function loadRelay() {
-  return (equipment ??= new GLTFLoader()
+  return (equipment ??= createGltfLoader()
     .loadAsync("/models/orbital-relay.glb")
     .then(({ scene }) => {
       for (const part of [

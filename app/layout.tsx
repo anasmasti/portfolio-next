@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Anas Galaxy",
   },
   description:
-    "Anas Masti, Full-Stack JavaScript Engineer based in Morocco. Web applications, mobile apps, developer tools and another creative world as Muzvn00.",
+    "Anas Masti, Full-Stack JavaScript Engineer and Angular contributor based in Casablanca, Morocco. Web applications, mobile apps, developer tools and another creative world as Muzvn00.",
   authors: [{ name: "Anas Masti" }],
   alternates: { canonical: "/" },
   verification: { google: "e7uObb_R2u4MF6JYc14AYBpZSN8ArazQ_YD0iNnm_UY" },

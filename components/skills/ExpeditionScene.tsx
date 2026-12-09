@@ -9,12 +9,14 @@ import {
   MathUtils,
   Matrix4,
   type PerspectiveCamera,
+  PMREMGenerator,
   Quaternion,
   Vector3,
 } from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { signalColors, type SkillId, type Expedition } from "./useExpedition";
 import { moonSize, siteScale, sunlight } from "./expedition-ground";
-import { landingNormal, focusedOrbitDistance } from "../galaxy/galaxy-layout";
+import { landingNormal, focusedOrbitCamera } from "../galaxy/galaxy-layout";
 import { createSite } from "./expedition-site";
 import { loadEquipment } from "./expedition-model";
 
@@ -67,9 +69,23 @@ function Surface({
   low,
 }: SceneProps & { asset: Group }) {
   const { size, get, invalidate } = useThree();
+  // A soft studio room, reflected only by the chests.
+  const reflections = useMemo(() => {
+    const pmrem = new PMREMGenerator(get().gl);
+    const map = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    return map;
+  }, [get]);
+  useEffect(() => () => reflections.dispose(), [reflections]);
   const world = useMemo(
-    () => createSite(asset, size.width / Math.max(size.height, 1), low),
-    [asset, size.width, size.height, low]
+    () =>
+      createSite(
+        asset,
+        size.width / Math.max(size.height, 1),
+        low,
+        reflections
+      ),
+    [asset, size.width, size.height, low, reflections]
   );
   const opening = useRef(new Map<SkillId, number>());
   const frame = useMemo(() => localFrame(center, parent), [center, parent]);
@@ -82,6 +98,7 @@ function Surface({
     previousDirection: null as boolean | null,
   });
   const arrived = useRef(false);
+  const idleFrame = useRef(0);
   const inspection = useRef({
     eye: new Vector3(),
     aim: new Vector3(),
@@ -103,11 +120,8 @@ function Surface({
     initial.age = direct ? flightSeconds : 0;
     initial.previousDirection = null;
     if (direct) {
-      initial.position.set(
-        parent[0],
-        parent[1] + 3.8,
-        parent[2] + focusedOrbitDistance(size.width, size.height)
-      );
+      const { lift, back } = focusedOrbitCamera(size.width, size.height);
+      initial.position.set(parent[0], parent[1] + lift, parent[2] + back);
       initial.rotation.setFromRotationMatrix(
         new Matrix4().lookAt(
           initial.position,
@@ -156,11 +170,21 @@ function Surface({
     };
   }, [get, low, invalidate]);
   useEffect(() => () => world.dispose(), [world]);
-  const bindRenderer = expedition.bindRenderer;
+  // Compile the shaders in parallel before the first frame, so the page does
+  // not freeze while the driver builds them one by one.
+  const [compiled, setCompiled] = useState(false);
   useEffect(() => {
-    bindRenderer(invalidate);
-    return () => bindRenderer();
-  }, [bindRenderer, invalidate]);
+    if (compiled) return;
+    let current = true;
+    const { gl, scene, camera } = get();
+    const done = () => {
+      if (current) setCompiled(true);
+    };
+    gl.compileAsync(world.group, camera, scene).then(done, done);
+    return () => {
+      current = false;
+    };
+  }, [compiled, get, world]);
   useEffect(() => {
     invalidate();
   }, [expedition.highlighted, expedition.selected, motion, invalidate]);
@@ -173,7 +197,7 @@ function Surface({
     invalidate();
   }, [approach, returning, invalidate]);
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     const cam = get().camera as PerspectiveCamera;
     const dt = Math.min(delta, 0.09);
     const flight = start.current;
@@ -214,9 +238,6 @@ function Surface({
           p,
           0.58 * s * Math.min(1.6, size.width / size.height)
         );
-    } else if (motion) {
-      eye.x += expedition.view.current.x * 0.48;
-      eye.y += expedition.view.current.y * 0.12;
     }
     const pose = inspection.current;
     const follow = !motion || !pose.initialized ? 1 : 1 - Math.exp(-dt * 6.5);
@@ -303,21 +324,11 @@ function Surface({
           )
         : wanted;
       opening.current.set(c.id, open);
-      c.latches.forEach((latch, index) => {
-        const start = 0.035 + index * 0.058;
-        latch.rotation.set(
-          -0.9 * MathUtils.smootherstep(open, start, start + 0.2),
-          0,
-          0
-        );
-      });
-      c.lid.rotation.set(
-        -1.89 * MathUtils.smootherstep(open, 0.28, 0.98),
-        0,
-        0
-      );
-      c.payload.position.setY(
-        c.stowedHeight + 0.32 * MathUtils.smootherstep(open, 0.51, 1)
+      c.animate(
+        open,
+        !selected && c.id === expedition.highlighted,
+        wanted === 1,
+        clock.elapsedTime
       );
       if (prev !== open) moving = true;
       if (c === selected && open >= 0.83 && expedition.revealed !== c.id) {
@@ -342,7 +353,14 @@ function Surface({
       }
     }
     if (moving || returning || u < 1) invalidate();
+    // The idle glow around closed chests flickers, so keep drawing at about 30 frames a second.
+    else if (motion && !low && !selected && !idleFrame.current)
+      idleFrame.current = window.setTimeout(() => {
+        idleFrame.current = 0;
+        invalidate();
+      }, 33);
   });
+  useEffect(() => () => window.clearTimeout(idleFrame.current), []);
   return (
     <group position={frame.origin} quaternion={frame.q} scale={siteScale}>
       <pointLight
@@ -364,7 +382,7 @@ function Surface({
         shadow-bias={-0.0004}
         shadow-normalBias={0.000018}
       />
-      <primitive object={world.group} dispose={null} />
+      {compiled && <primitive object={world.group} dispose={null} />}
     </group>
   );
 }

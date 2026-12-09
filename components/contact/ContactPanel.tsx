@@ -2,29 +2,18 @@
 
 import "./orbital-relay.css";
 import dynamic from "next/dynamic";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type PointerEvent,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { FaDiscord, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import {
-  FiArrowUpRight,
-  FiGlobe,
-  FiCheck,
-  FiCopy,
-  FiPlus,
-  FiArrowRight,
-} from "react-icons/fi";
+import { FiGlobe, FiCheck, FiPlus, FiArrowRight } from "react-icons/fi";
 import { useContactMessage } from "./useContactMessage";
 import RelaySteering from "./RelaySteering";
+import RelayConstellation from "./RelayConstellation";
 import { socials } from "../../lib/catalog/socials";
 import { useRelayProjection } from "./useRelayProjection";
 import SceneBoundary from "../galaxy/SceneBoundary";
-import { useRelay, relayChannels, type Relay } from "./useRelay";
+import MoonTitle from "../shell/MoonTitle";
+import { useRelay, relayTone, type Relay } from "./useRelay";
 import { useWorld } from "../shell/WorldProvider";
 
 const DirectRelay = dynamic(() => import("../galaxy/UniverseScene"), {
@@ -45,14 +34,6 @@ const socialIcons = {
   LinkedIn: FaLinkedinIn,
   "X / Muzvn00": FaXTwitter,
 };
-
-// Moves the card's spotlight to the pointer.
-function spotlight(event: PointerEvent<HTMLDivElement>) {
-  const card = event.currentTarget;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty("--spot-x", `${event.clientX - box.left}px`);
-  card.style.setProperty("--spot-y", `${event.clientY - box.top}px`);
-}
 
 export default function ContactPanel({
   shared,
@@ -106,10 +87,14 @@ export default function ContactPanel({
     change,
     phoneHint,
   } = useContactMessage(pulseReceiver);
+  // The part of the form in use: the satellite turns its dish with it.
   const [channel, setChannel] = useState(0);
   const [topic, setTopic] = useState(-1);
   const message = useRef<HTMLTextAreaElement>(null);
-  const transmissionReady = readiness === relayChannels.length && !phoneHint;
+  // The form's fields, for the constellation line to hang its stars on.
+  const frame = useRef<HTMLDivElement>(null);
+  const nodes = useRef<Array<HTMLElement | null>>([]);
+  const transmissionReady = readiness === 3 && !phoneHint;
   const setSignal = relay.setSignal;
   // A delivered message starts a fresh draft, topic included.
   const [sentReceipt, setSentReceipt] = useState(0);
@@ -120,6 +105,15 @@ export default function ContactPanel({
   useEffect(() => {
     setSignal({ phase, receipt: state.receipt, channel, completedChannels });
   }, [setSignal, phase, state.receipt, channel, completedChannels]);
+
+  // On a phone the send button is far below the scene: go up to see it land.
+  useEffect(() => {
+    if (!state.receipt || !effects) return;
+    if (!window.matchMedia("(max-width: 740px)").matches) return;
+    composer.current
+      ?.closest(".relay-layout")
+      ?.scrollIntoView({ behavior: "smooth" });
+  }, [state.receipt, effects, composer]);
 
   async function copyDiscord() {
     try {
@@ -133,9 +127,7 @@ export default function ContactPanel({
   return (
     <div
       className="relay-layout"
-      style={
-        { "--channel-color": relayChannels[channel].color } as CSSProperties
-      }
+      style={{ "--moon": relayTone[world] } as CSSProperties}
       data-signal={phase}
       data-relay={visualStatus}
     >
@@ -184,13 +176,24 @@ export default function ContactPanel({
         </section>
       </noscript>
       <div className="relay-composer" ref={composer}>
-        <div className="relay-console" onPointerMove={spotlight}>
-          {phase === "sent" && !readiness && (
-            <span className="relay-burst" key={state.receipt} aria-hidden="true" />
-          )}
+        <div className="relay-console" ref={frame}>
+          <RelayConstellation
+            host={frame}
+            port={receiver}
+            nodes={nodes}
+            lit={[
+              Boolean(completedChannels & 1),
+              Boolean(completedChannels & 2),
+              Boolean(completedChannels & 4),
+              transmissionReady,
+            ]}
+            spark={
+              phase === "sent" && !readiness && effects ? state.receipt : 0
+            }
+          />
           <div className="relay-receiver">
             <span className="relay-port" ref={receiver} aria-hidden="true" />
-            <h1>Send a signal</h1>
+            <MoonTitle name={world === "muzvn00" ? "Contact-ice" : "Contact"} />
             <span className="relay-readout">
               {pending
                 ? "Transmitting"
@@ -200,35 +203,9 @@ export default function ContactPanel({
                     ? "Transmission failed"
                     : transmissionReady
                       ? "Ready to transmit"
-                      : "Message draft"}
+                      : "Send me a signal"}
             </span>
           </div>
-          <ul className="relay-channel-status" aria-label="Message channels">
-            {relayChannels.map(({ label, field, color }, i) => {
-              const complete = Boolean(completedChannels & (1 << i));
-              return (
-                <li
-                  key={field}
-                  data-active={i === channel}
-                  data-complete={complete}
-                  style={{ "--indicator-color": color } as CSSProperties}
-                >
-                  <span className="relay-channel-indicator" aria-hidden="true">
-                    {complete && <FiCheck />}
-                  </span>
-                  {label}
-                  <span className="sr-only">
-                    {complete ? " complete" : " incomplete"}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <div
-            className="relay-meter"
-            aria-hidden="true"
-            style={{ "--strength": readiness / 3 } as CSSProperties}
-          />
           <div
             className="relay-topics"
             role="group"
@@ -264,8 +241,17 @@ export default function ContactPanel({
                 );
             }}
           >
-            <input type="hidden" name="topic" value={topics[topic]?.label ?? ""} />
-            <div className="relay-name">
+            <input
+              type="hidden"
+              name="topic"
+              value={topics[topic]?.label ?? ""}
+            />
+            <div
+              className="relay-name"
+              ref={(el) => {
+                nodes.current[0] = el;
+              }}
+            >
               <label>
                 First name
                 <input
@@ -291,7 +277,11 @@ export default function ContactPanel({
                 />
               </label>
             </div>
-            <label>
+            <label
+              ref={(el) => {
+                nodes.current[1] = el;
+              }}
+            >
               Email address
               <input
                 type="email"
@@ -304,7 +294,12 @@ export default function ContactPanel({
                 maxLength={254}
               />
             </label>
-            <div className="relay-field">
+            <div
+              className="relay-field"
+              ref={(el) => {
+                nodes.current[2] = el;
+              }}
+            >
               <div className="relay-message-label">
                 <label htmlFor="relay-message">Message</label>
                 <span aria-hidden="true">{fields.message.length} / 5000</span>
@@ -313,7 +308,11 @@ export default function ContactPanel({
                 id="relay-message"
                 ref={message}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !pending) {
+                  if (
+                    e.key === "Enter" &&
+                    (e.ctrlKey || e.metaKey) &&
+                    !pending
+                  ) {
                     e.preventDefault();
                     e.currentTarget.form?.requestSubmit();
                   }
@@ -331,7 +330,7 @@ export default function ContactPanel({
                 maxLength={5000}
               />
             </div>
-            {showPhone ? (
+            {showPhone && (
               <label>
                 <span className="relay-phone-title">
                   Phone number <span>(optional)</span>
@@ -356,16 +355,6 @@ export default function ContactPanel({
                   <span id="relay-phone-hint">{phoneHint}</span>
                 )}
               </label>
-            ) : (
-              <button
-                type="button"
-                className="relay-optional"
-                onClick={() => setShowPhone(true)}
-                disabled={pending}
-              >
-                <FiPlus aria-hidden="true" /> Add a phone number{" "}
-                <span>(optional)</span>
-              </button>
             )}
             <div className="honeypot" aria-hidden="true">
               <label>
@@ -373,15 +362,36 @@ export default function ContactPanel({
                 <input name="website" tabIndex={-1} autoComplete="off" />
               </label>
             </div>
-            <button
-              type="submit"
-              className="relay-send"
-              disabled={pending}
-              data-ready={transmissionReady}
+            <div
+              className="relay-actions"
+              ref={(el) => {
+                nodes.current[3] = el;
+              }}
             >
-              {pending ? "Sending…" : "Send message"}{" "}
-              <FiArrowRight aria-hidden="true" />
-            </button>
+              {!showPhone && (
+                <button
+                  type="button"
+                  className="relay-optional"
+                  onClick={() => setShowPhone(true)}
+                  disabled={pending}
+                >
+                  <FiPlus aria-hidden="true" /> Add a phone number{" "}
+                  <span>(optional)</span>
+                </button>
+              )}
+              <button
+                type="submit"
+                className="relay-send"
+                disabled={pending}
+                data-ready={transmissionReady}
+                // Keeps focus where it is: a hint appearing on blur would move
+                // this button out from under the click.
+                onMouseDown={(e) => e.preventDefault()}
+              >
+                {pending ? "Sending…" : "Send message"}{" "}
+                <FiArrowRight aria-hidden="true" />
+              </button>
+            </div>
             <p className="relay-status form-status" role="status">
               {pending ? "" : state.message}
             </p>
@@ -393,15 +403,29 @@ export default function ContactPanel({
             const Icon =
               socialIcons[label as keyof typeof socialIcons] ?? FiGlobe;
             return (
-              <a key={label} href={href} target="_blank" rel="noreferrer">
-                <Icon aria-hidden="true" /> {label}{" "}
-                <FiArrowUpRight aria-hidden="true" />
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                title={label}
+              >
+                <Icon aria-hidden="true" />
               </a>
             );
           })}
-          <button type="button" onClick={copyDiscord}>
-            <FaDiscord aria-hidden="true" /> Copy Discord handle{" "}
-            <FiCopy aria-hidden="true" />
+          <button
+            type="button"
+            onClick={copyDiscord}
+            aria-label="Copy Discord handle"
+            title="Copy Discord handle"
+          >
+            {copy === "copied" ? (
+              <FiCheck aria-hidden="true" />
+            ) : (
+              <FaDiscord aria-hidden="true" />
+            )}
           </button>
           <span className="relay-copy-status" role="status">
             {copy === "copied"

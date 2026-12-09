@@ -107,6 +107,8 @@ export function landingLayout(aspect: number) {
         [0.655, 0.76],
       ];
   const scale = narrow ? Math.min(0.77, aspect * 1.29) : 1;
+  // Who stands in each slot. Frontend takes a front-row place.
+  const order = [5, 1, 2, 3, 4, 0, 6];
   const sites = slots.map(([x, y], i) => {
     const ray = new Vector3(x * 2 - 1, 1 - y * 2, 0.5)
       .unproject(camera)
@@ -122,7 +124,7 @@ export function landingLayout(aspect: number) {
     const p = eye.clone().addScaledVector(ray, distance);
     p.y = altitude(p.x, p.z);
     return {
-      id: capabilities[i].id,
+      id: capabilities[order[i]].id,
       p,
       yaw: [-0.22, 0.26, -0.34, 0.32, -0.18, 0.23, -0.25][i],
       scale,

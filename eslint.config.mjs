@@ -23,5 +23,7 @@ export default defineConfig([
     "playwright-report/**",
     "test-results/**",
     "coverage/**",
+    // Vendored Draco decoder from three.js.
+    "public/draco/**",
   ]),
 ]);

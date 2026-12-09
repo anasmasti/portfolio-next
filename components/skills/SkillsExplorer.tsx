@@ -14,8 +14,11 @@ import {
 } from "react-icons/fi";
 import { capabilities } from "../../lib/catalog/skills";
 import SceneBoundary from "../galaxy/SceneBoundary";
+import MoonTitle from "../shell/MoonTitle";
 import { useWorld } from "../shell/WorldProvider";
 
+import { chestKind } from "./chest-kinds";
+import { playChestHover, playChestOpen } from "./chest-sound";
 import { signalColors, useExpedition, type Expedition } from "./useExpedition";
 const StandaloneRenderer = dynamic(() => import("../galaxy/UniverseScene"), {
   ssr: false,
@@ -81,17 +84,6 @@ export default function SkillsExplorer({
       data-stage={fallback ? "fallback" : expedition.status}
       data-inspecting={!!selected}
       aria-label="Lunar landing site"
-      onPointerMove={(e) => {
-        if (!effects || selected) return;
-        const b = e.currentTarget.getBoundingClientRect();
-        expedition.setView(
-          (e.clientX - b.left) / b.width - 0.5,
-          0.5 - (e.clientY - b.top) / b.height
-        );
-      }}
-      onPointerLeave={() => {
-        expedition.setView(0, 0);
-      }}
     >
       {renderLocally && !fallback && (
         <div className="expedition-renderer" aria-hidden="true">
@@ -111,14 +103,9 @@ export default function SkillsExplorer({
         </div>
       )}
       <header className="expedition-heading">
-        <h1>Skills</h1>
-        <p>
-          {fallback
-            ? "Choose an instrument case."
-            : "Select a case to inspect its contents."}
-        </p>
+        <MoonTitle name="Skills" />
       </header>
-      <nav className="expedition-targets" aria-label="Skill crates">
+      <nav className="expedition-targets" aria-label="Skill chests">
         {capabilities.map((skill) => {
           const { label, icon: Icon } = cargo[skill.id];
           return (
@@ -126,7 +113,10 @@ export default function SkillsExplorer({
               key={skill.id}
               type="button"
               data-crate={skill.id}
-              onPointerEnter={() => expedition.highlight(skill.id)}
+              onPointerEnter={() => {
+                expedition.highlight(skill.id);
+                if (effects && !selected) playChestHover(chestKind[skill.id]);
+              }}
               onPointerLeave={() => expedition.highlight(null)}
               onFocus={() => expedition.highlight(skill.id)}
               onBlur={() => expedition.highlight(null)}
@@ -136,6 +126,7 @@ export default function SkillsExplorer({
               style={{ "--signal": signalColors[skill.id] } as CSSProperties}
               onClick={() => {
                 if (!selected) {
+                  if (effects && !fallback) playChestOpen(chestKind[skill.id]);
                   expedition.reveal(null);
                   expedition.select(skill.id);
                 }

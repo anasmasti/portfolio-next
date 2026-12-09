@@ -7,6 +7,7 @@ import {
   FiRadio,
 } from "react-icons/fi";
 import { useFeed } from "./useFeed";
+import MoonTitle from "../shell/MoonTitle";
 import type { MediumPost } from "../../lib/feeds/medium";
 const scaleTicks = 35;
 export default function WritingStation() {
@@ -28,7 +29,7 @@ export default function WritingStation() {
         <FiRadio />
       </div>
       <div className="broadcast-console">
-        <h1 className="broadcast-heading">Writing</h1>
+        <MoonTitle name="Writing" />
         <div className="frequency-scale" aria-hidden="true">
           {Array.from({ length: scaleTicks }, (_, i) => (
             <i key={i} className={post && i === tuned ? "tuned" : ""} />

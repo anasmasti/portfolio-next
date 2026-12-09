@@ -205,5 +205,8 @@ for name, location in [("SignalOrigin", feed+axis*.15), ("SignalAim", feed+axis*
 
 bpy.ops.export_scene.gltf(
     filepath=str(output), export_format="GLB", export_yup=True, export_texcoords=False,
-    export_cameras=False, export_lights=False
+    export_cameras=False, export_lights=False,
+    export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
+    export_draco_position_quantization=14, export_draco_normal_quantization=10,
+    export_draco_texcoord_quantization=12
 )

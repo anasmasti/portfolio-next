@@ -8,7 +8,12 @@
     filter 1s,
     opacity 1s;
 }
-.universe[data-destination]:not([data-destination="galaxy"], [data-destination="skills"], [data-destination="contact"]) .flight-layer {
+.universe[data-destination]:not(
+    [data-destination="galaxy"],
+    [data-destination="skills"],
+    [data-destination="contact"]
+  )
+  .flight-layer {
   transform: scale(1.35);
   filter: blur(4px);
   opacity: 0.22;
@@ -285,11 +290,6 @@
   letter-spacing: 3px;
   color: #8c9aaa;
 }
-@keyframes core-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @keyframes signal-read {
   from {
     opacity: 0;
@@ -301,42 +301,16 @@
     radial-gradient(ellipse at 20% 40%, #252b6466, transparent 50%),
     radial-gradient(ellipse at 90% 80%, #592c372b, transparent 50%), #080d1bea;
 }
-.world-contact .contact-layout {
-  width: min(1100px, 86%);
-  margin: 125px auto 85px;
-  gap: 9%;
-  align-items: center;
-}
 .world-contact .relay-status {
   font-size: 9px;
   color: #aaa7d7;
 }
-@keyframes bot-float {
-  50% {
-    translate: 0 -12px;
-    rotate: -5deg;
-  }
-}
-@keyframes bot-delivered {
-  50% {
-    translate: 0 -80px;
-    rotate: 15deg;
-    opacity: 0.3;
-  }
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-    opacity: 1;
-  }
-}
 .world-youtube {
   background: linear-gradient(180deg, #05070d80, #05070df5);
-  padding: 145px 7vw 80px;
+  padding: 100px 7vw 80px;
 }
-.gameplay-heading {
-  margin: 0 0 24px;
-  font: var(--destination-title);
-  letter-spacing: -0.045em;
+.world-youtube .moon-title {
+  margin-bottom: 16px;
 }
 .world-youtube .video-grid {
   gap: clamp(24px, 4vw, 56px);
@@ -358,10 +332,6 @@
 @media (max-width: 1050px) {
   .artifact-world {
     padding-top: 100px;
-  }
-  .world-contact .contact-layout {
-    width: 88%;
-    gap: 6%;
   }
 }
 @media (max-width: 700px) {
@@ -412,13 +382,6 @@
   }
   .deck-controls {
     gap: 18px;
-  }
-  .world-contact .contact-layout {
-    margin-top: 105px;
-    display: flex;
-    flex-direction: column;
-    width: calc(100% - 44px);
-    gap: 35px;
   }
   .world-youtube {
     padding: 110px 22px 80px;

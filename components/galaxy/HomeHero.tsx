@@ -8,6 +8,7 @@ import { FiArrowLeft, FiPlus, FiMinus } from "react-icons/fi";
 import { useWorld } from "../shell/WorldProvider";
 import SatelliteBeacon from "./SatelliteBeacon";
 import SceneBoundary from "./SceneBoundary";
+import MoonTitle from "../shell/MoonTitle";
 import { useExpedition } from "../skills/useExpedition";
 import { useDestinationFlight } from "./useDestinationFlight";
 import { useRelay } from "../contact/useRelay";
@@ -25,7 +26,9 @@ const SkillsExplorer = dynamic(() => import("../skills/SkillsExplorer"));
 const ContactPanel = dynamic(() => import("../contact/ContactPanel"));
 const WritingStation = dynamic(() => import("../feeds/WritingStation"));
 const VideoGallery = dynamic(() => import("../feeds/VideoGallery"));
+const AboutPanel = dynamic(() => import("../about/AboutPanel"));
 const titles: Record<Destination, string> = {
+  about: "About Anas",
   projects: "Artifacts",
   skills: "Skills moon",
   contact: "Transmission",
@@ -199,6 +202,7 @@ export default function HomeHero() {
         )}
         <noscript>
           <div className="space-noscript">
+            <a href="/about">About</a>
             <a href="/projects">Projects</a>
             <a href="/skills">Skills</a>
             <a href="/youtube?world=muzvn00">Gameplay</a>
@@ -228,7 +232,9 @@ export default function HomeHero() {
             {world === "anas" ? "ANAS MASTI" : "MUZVN00"} /{" "}
             {scene.toUpperCase()}
           </span>
-          {scene === "projects" ? (
+          {scene === "about" ? (
+            <AboutPanel />
+          ) : scene === "projects" ? (
             <ProjectDeck />
           ) : scene === "skills" ? (
             <SkillsExplorer
@@ -246,7 +252,7 @@ export default function HomeHero() {
             />
           ) : (
             <>
-              <h1 className="gameplay-heading">Gameplay</h1>
+              <MoonTitle name="Gameplay" />
               <VideoGallery />
             </>
           )}

@@ -647,12 +647,6 @@ ul {
   line-height: 1.8;
 }
 /* Contact */
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 110px;
-  padding: 20px 0;
-}
 .optional {
   color: #6e8997;
   font-size: 9px;
@@ -665,9 +659,6 @@ ul {
 }
 .form-status:empty {
   display: none;
-}
-.form-status.success {
-  color: var(--accent);
 }
 .honeypot {
   position: absolute;
@@ -693,9 +684,6 @@ ul {
   .project-body > p {
     min-height: 85px;
   }
-  .contact-layout {
-    gap: 55px;
-  }
 }
 @media (max-width: 800px) {
   .navigation {
@@ -715,10 +703,6 @@ ul {
   }
   .section-heading h2 {
     font-size: 31px;
-  }
-  .contact-layout {
-    gap: 30px;
-    grid-template-columns: 1fr 1.1fr;
   }
   .page-content {
     padding-top: 50px;
@@ -757,9 +741,6 @@ ul {
     gap: 0;
     flex-direction: column;
     align-items: stretch;
-  }
-  .navigation.is-open {
-    display: flex;
   }
   .world-invitation {
     margin-top: 23px;
@@ -882,11 +863,6 @@ ul {
   .player-note {
     font-size: 9px;
   }
-  .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 7px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -913,4 +889,3 @@ ul {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-

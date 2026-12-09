@@ -1,8 +1,9 @@
 import { useState, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html, Line, useTexture } from "@react-three/drei";
-import { Color, AdditiveBlending, type Group, type Vector3 } from "three";
+import { AdditiveBlending, type Group, type Vector3 } from "three";
 import { OrbitalMoon } from "./OrbitalMoon";
+import HomeGlobe from "./HomeGlobe";
 import { worldLight, locations, planetRadius } from "./galaxy-layout";
 import type { makeOrbits } from "./moon-orbits";
 import type { UniverseProps as Props } from "./scene-types";
@@ -16,6 +17,7 @@ const moonMaps: Record<World, Record<string, string>> = {
     skills: "/images/moon-skills.webp",
     contact: "/images/moon-contact.webp",
     writing: "/images/moon-writing.webp",
+    about: "/images/moon-about.webp",
   },
   muzvn00: {
     contact: "/images/moon-icy-contact.webp",
@@ -32,9 +34,6 @@ const moonTints: Record<World, Record<string, string>> = {
   },
   muzvn00: { contact: "#e3f2ff", youtube: "#e5e2ff" },
 };
-const trailColors = Array.from({ length: 33 }, (_, i) =>
-  new Color().setScalar((i / 32) ** 1.6)
-);
 export default function Satellites({
   aperture,
   world,
@@ -43,6 +42,7 @@ export default function Satellites({
   relayPreview,
   relayDockActive,
   moving,
+  motion,
   onOpen,
 }: {
   world: World;
@@ -52,6 +52,7 @@ export default function Satellites({
   relayPreview: RefObject<Group | null>;
   relayDockActive: boolean;
   moving: boolean;
+  motion: boolean;
   onOpen: Props["onOpen"];
 }) {
   const tiles = useTexture(moonMaps[world]);
@@ -65,35 +66,41 @@ export default function Satellites({
   }, -1);
   return (
     <group position={locations[world]}>
-      {bodies.map(({ id, label, radius, group, surface, track, trail }) => (
+      {bodies.map(({ id, label, radius, group, surface, track }) => (
         <group key={id}>
-          {!scene && (hovered === id || keyboard === id) && (
-            <primitive object={trail}>
-              <Line
-                points={track}
-                vertexColors={trailColors}
-                color={worldLight[world]}
-                transparent
-                opacity={0.28}
-                depthWrite={false}
-                blending={AdditiveBlending}
-                lineWidth={1}
-              />
-            </primitive>
+          {!scene && (
+            <Line
+              points={track}
+              color={worldLight[world]}
+              transparent
+              opacity={hovered === id || keyboard === id ? 0.85 : 0.28}
+              depthWrite={false}
+              blending={AdditiveBlending}
+              lineWidth={1}
+            />
           )}
           <primitive object={group}>
-            <primitive object={surface}>
-              <OrbitalMoon
-                tile={tiles[id]}
-                tint={moonTints[world][id]}
+            {id === "about" ? (
+              <HomeGlobe
+                map={tiles[id]}
                 radius={radius}
-                aperture={id === "skills" ? aperture : null}
-                parent={locations[world]}
-                planetColor={worldLight[world]}
-                parentRadius={planetRadius}
-                low
+                open={scene === "about"}
+                motion={motion}
               />
-            </primitive>
+            ) : (
+              <primitive object={surface}>
+                <OrbitalMoon
+                  tile={tiles[id]}
+                  tint={moonTints[world][id]}
+                  radius={radius}
+                  aperture={id === "skills" ? aperture : null}
+                  parent={locations[world]}
+                  planetColor={worldLight[world]}
+                  parentRadius={planetRadius}
+                  low
+                />
+              </primitive>
+            )}
             {id === "contact" && (
               <OrbitRelay
                 previewRef={relayPreview}

@@ -138,11 +138,7 @@ function Universe({
   );
   return (
     <>
-      <GalaxyBackdrop
-        nebula={nebula}
-        lowDetail={lowDetail}
-        animate={animate}
-      />
+      <GalaxyBackdrop nebula={nebula} lowDetail={lowDetail} animate={animate} />
       <Planet
         world="anas"
         texture={anas}
@@ -205,6 +201,7 @@ function Universe({
                 props.relay?.flight?.phase === "docked")
             }
             moving={props.active && props.motion && !props.destination}
+            motion={props.active && props.motion}
             onOpen={props.onOpen}
           />
         )}
@@ -215,7 +212,9 @@ function Universe({
         enabled={!props.destination}
         enablePan={false}
         minDistance={
-          props.destination === "skills" || props.destination === "projects"
+          props.destination === "skills" ||
+          props.destination === "projects" ||
+          props.destination === "about"
             ? 0.5
             : 5
         }
@@ -229,7 +228,12 @@ function Universe({
       />
       <CameraFlight
         consumeReturn={consumeReturn}
-        projectMoon={orbits.anas.find((body) => body.id === "projects")!.center}
+        closeUpMoon={
+          orbits.anas.find(
+            (body) =>
+              body.id === (props.destination === "about" ? "about" : "projects")
+          )!.center
+        }
         focus={props.focus}
         moonApproach={moonApproach}
         approachCenter={

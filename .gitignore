@@ -41,3 +41,5 @@ audit-initial.json
 # local assistant notes
 CLAUDE.md
 AGENTS.md
+HANDOFF.md
+.claude/

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProjectGrid from "../../components/projects/ProjectGrid";
+import MoonTitle from "../../components/shell/MoonTitle";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Projects",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="content-wrap page-content collection-page">
-      <h1>Projects</h1>
+      <MoonTitle name="Projects" />
       <ProjectGrid />
       <div className="catalog-note">
         <span className="status-dot" />

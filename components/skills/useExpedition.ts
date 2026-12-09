@@ -15,19 +15,6 @@ export const signalColors: Record<SkillId, string> = {
 
 export function useExpedition() {
   const buttons = useRef<Partial<Record<SkillId, HTMLButtonElement>>>({});
-  const view = useRef({
-    x: 0,
-    y: 0,
-    redraw: undefined as (() => void) | undefined,
-  });
-  const setView = useCallback((x: number, y: number) => {
-    view.current.x = x;
-    view.current.y = y;
-    view.current.redraw?.();
-  }, []);
-  const bindRenderer = useCallback((redraw?: () => void) => {
-    view.current.redraw = redraw;
-  }, []);
   const registerButton = useCallback(
     (id: SkillId, el: HTMLButtonElement | null) => {
       if (el) buttons.current[id] = el;
@@ -49,15 +36,10 @@ export function useExpedition() {
     select(null);
     reveal(null);
     setStatus("loading");
-    view.current.x = 0;
-    view.current.y = 0;
   }, []);
   return {
     buttons,
     registerButton,
-    setView,
-    bindRenderer,
-    view,
     highlighted,
     highlight,
     selected,

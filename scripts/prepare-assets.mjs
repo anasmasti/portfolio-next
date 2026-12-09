@@ -1,42 +1,8 @@
 import fs from "node:fs/promises";
-import path from "node:path";
-import { createHash } from "node:crypto";
 import sharp from "sharp";
-const root = "C:/Users/anasm/Documents/Codex";
 await fs.mkdir("public/images", { recursive: true });
 await fs.mkdir("public/fonts", { recursive: true });
-const sources = [
-  [
-    "ilm-learning",
-    "ILM/mobile/mobile/branding/play-store/2026-11-v3/captures/path-en.png",
-  ],
-  ["qeblah", "Qeblah/assets/brand/preview.png"],
-  [
-    "sunny",
-    "Wait is it sunny/source/assets/store/skill-v2/captures/timeline-day.png",
-  ],
-  ["just-black", "Just Black 3/assets/screenshots/react-tsx.jpg"],
-  ["screenloom", "Screenloom/artifacts/examples/preview-en.png"],
-];
 const manifest = [];
-for (const [id, file] of sources) {
-  const input = await fs.readFile(path.join(root, file));
-  const out = `public/images/${id}.webp`;
-  await sharp(input)
-    .resize({
-      width: id.startsWith("ilm") || id === "sunny" ? 420 : 1000,
-      withoutEnlargement: true,
-    })
-    .webp({ quality: 82 })
-    .toFile(out);
-  manifest.push({
-    file: out,
-    source: file,
-    sha256: createHash("sha256")
-      .update(await fs.readFile(out))
-      .digest("hex"),
-  });
-}
 for (const [id, video] of [
   ["stray", "WwVmcxc1zX4"],
   ["limbo", "PfG8N4WXiDs"],
@@ -102,6 +68,4 @@ await fs.writeFile(
   "public/asset-provenance.json",
   JSON.stringify(manifest, null, 2) + "\n"
 );
-console.log(
-  "Prepared optimized real project captures, video thumbnails and licensed fonts."
-);
+console.log("Prepared video thumbnails and licensed fonts.");
