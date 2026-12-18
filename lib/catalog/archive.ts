@@ -11,6 +11,11 @@ export const archivedPortfolios = [
       "Anas Masti’s version 2 homepage: two planets, violet and teal, in a starry sky",
     links: [
       {
+        // The 2.0.2 production deploy, kept on its own Netlify address.
+        label: "Visit v2.0.2",
+        href: "https://6b196607db0f2ca69c61666d--glowing-bienenstitch-9c5513.netlify.app/",
+      },
+      {
         label: "Source",
         href: "https://github.com/anasmasti/portfolio-next/tree/2.0.2",
       },
