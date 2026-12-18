@@ -54,8 +54,9 @@ export default function Pulse({
       // A world that is still loading says nothing about the next minutes.
       if (rig.tunnel || gap > 250) gaps = [];
       else gaps.push(gap);
-      // Faster than this is not worth a softer picture.
-      const aim = Math.max(beat, isWeak() ? 11 : 6.9);
+      // Faster than this is not worth a softer picture. A weak device keeping
+      // 60 frames on a 120 Hz screen is on time.
+      const aim = Math.max(beat, isWeak() ? 12 : 6.9);
       if (gaps.length < 800 / aim) return;
       const slow = gaps.filter((each) => each > aim * 1.5).length;
       strikes = slow > gaps.length * 0.15 ? strikes + 1 : 0;

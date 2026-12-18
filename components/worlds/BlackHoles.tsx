@@ -440,13 +440,11 @@ export default function BlackHoles({
     u.uTime.value += delta * (0.4 + u.uEnergy.value * 0.25 + dive * 0.9);
     const { target, shown } = small;
     gl.getDrawingBufferSize(shown.uRes.value);
-    // The light is soft, so two million rays are enough for any screen.
+    // The light is soft, so two million rays are enough for any screen, and
+    // eight hundred thousand on a phone or a small card.
     const { x: across, y: down } = shown.uRes.value;
     const share =
-      Math.min(
-        weak ? 0.62 / gl.getPixelRatio() : 1,
-        Math.sqrt(2.1e6 / (across * down))
-      ) * quality;
+      Math.min(1, Math.sqrt((weak ? 8e5 : 2.1e6) / (across * down))) * quality;
     u.uRes.value.copy(shown.uRes.value).multiplyScalar(share).ceil();
     if (target.width !== u.uRes.value.x || target.height !== u.uRes.value.y)
       target.setSize(u.uRes.value.x, u.uRes.value.y);
@@ -457,7 +455,7 @@ export default function BlackHoles({
     // Upright screens turn the pair on its side, one world above the other.
     const tall = size.width < size.height;
     const roll = tall ? 1.42 : 0;
-    const wide = tall ? 1.5 : 1;
+    const wide = tall ? 1.7 : 1;
     u.uRoll.value = roll;
     // Stacked on a phone, each disc ends before the seam would cut it in a straight line.
     u.uReach.value = tall ? 5.6 : 10.4;

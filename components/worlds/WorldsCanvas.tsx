@@ -54,7 +54,7 @@ export default function WorldsCanvas({
   // The gate lowers its own picture and leaves the canvas alone.
   const dpr =
     stage === "gate"
-      ? Math.min(window.devicePixelRatio, weak ? 1 : 1.5)
+      ? Math.min(window.devicePixelRatio, 1.5)
       : Math.min(window.devicePixelRatio, weak ? 1 : 1.75, room) * quality;
   return (
     <Canvas
