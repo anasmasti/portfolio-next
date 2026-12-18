@@ -3,7 +3,8 @@ export const categories = [
   "Libraries",
   "Developer Tools",
   "Mobile Apps",
-  "Professional Work",
+  "Games",
+  "Career",
 ] as const;
 export type Category = (typeof categories)[number];
 export type Project = {
@@ -26,7 +27,7 @@ export const projects: Project[] = [
     description:
       "Search that fits your Angular app. Typed indexing, reactive Signals, ranked results and typo tolerance, without a hosted search service.",
     technologies: ["TypeScript", "Angular", "Signals"],
-    image: "/images/project-logos/searchivo.png",
+    image: "/images/project-logos/searchivo.svg",
     imageAlt: "Searchivo logo",
     tone: "mint",
     featured: true,
@@ -68,6 +69,38 @@ export const projects: Project[] = [
       { label: "Documentation", href: "https://extra-pipe.netlify.app/" },
       { label: "npm", href: "https://www.npmjs.com/package/extra-pipe" },
       { label: "Source", href: "https://github.com/yovi-labs/extra-pipe" },
+    ],
+  },
+  {
+    id: "tokyocity-racing",
+    name: "TokyoCity Racing",
+    category: "Games",
+    description:
+      "A night racing island for Fortnite. Three laps through neon Tokyo against friends or bots, with slipstream, a ghost of your best lap and ranks from Rookie to Legend.",
+    technologies: ["UEFN", "Verse", "Blender"],
+    image: "/images/tokyocity-racing.webp",
+    imageAlt: "TokyoCity Racing, three cars on a wet neon street at night",
+    tone: "violet",
+    links: [
+      {
+        label: "Play in Fortnite",
+        href: "https://www.fortnite.com/@muzvn00/6200-6945-7629",
+      },
+    ],
+  },
+  {
+    id: "sketchbook",
+    name: "Sketchbook",
+    category: "Libraries",
+    description:
+      "Page turns that feel like paper, in under 12 kB. An open-source library by lassfar that Anas contributes to: a native Angular component and fixes for React.",
+    technologies: ["TypeScript", "Angular", "React"],
+    image: "/images/project-logos/sketchbook.svg",
+    imageAlt: "Sketchbook logo",
+    tone: "amber",
+    links: [
+      { label: "Documentation", href: "https://sketchbook.lassfar.com/" },
+      { label: "Source", href: "https://github.com/lassfar/sketchbook" },
     ],
   },
   {
@@ -141,7 +174,7 @@ export const projects: Project[] = [
   {
     id: "trescal",
     name: "Trescal",
-    category: "Professional Work",
+    category: "Career",
     description:
       "Professional frontend work in an Angular ecosystem, with reusable UI, state management and automated testing.",
     technologies: ["Angular", "NGXS", "Storybook", "Cypress"],
@@ -153,7 +186,7 @@ export const projects: Project[] = [
   {
     id: "bp",
     name: "Banque Populaire",
-    category: "Professional Work",
+    category: "Career",
     description:
       "Professional web development with Angular, Node.js and a tested component-based interface.",
     technologies: ["Angular", "NgRx", "Node.js", "MongoDB"],
@@ -165,7 +198,7 @@ export const projects: Project[] = [
   {
     id: "mediexperts",
     name: "Mediexperts Academy",
-    category: "Professional Work",
+    category: "Career",
     description:
       "An Angular web experience with state management and end-to-end testing.",
     technologies: ["Angular", "NgRx", "Cypress"],

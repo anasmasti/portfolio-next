@@ -1,8 +1,26 @@
 export const archivedPortfolios = [
   {
+    id: "galaxy-portfolio",
+    name: "Galaxy portfolio",
+    category: "Portfolio",
+    description:
+      "Version 2. Two planets, Anas Masti and Muzvn00, with a moon for each part of my work, skills and contact.",
+    technologies: ["Next.js", "React Three Fiber", "Three.js"],
+    image: "/images/galaxy-portfolio.webp",
+    imageAlt:
+      "Anas Masti’s version 2 homepage: two planets, violet and teal, in a starry sky",
+    links: [
+      {
+        label: "Source",
+        href: "https://github.com/anasmasti/portfolio-next/tree/2.0.2",
+      },
+    ],
+    tone: "violet",
+  },
+  {
     id: "wireframe-portfolio",
     name: "Wireframe portfolio",
-    category: "Professional Work",
+    category: "Portfolio",
     description:
       "My portfolio before the galaxy. A purple wireframe globe introduced my JavaScript work, skills and projects.",
     technologies: ["Next.js", "React", "Vanta.js"],
@@ -24,7 +42,7 @@ export const archivedPortfolios = [
   {
     id: "old-portfolio",
     name: "Angular portfolio",
-    category: "Professional Work",
+    category: "Portfolio",
     description:
       "An earlier chapter of my personal website, built with Angular and a Node.js backend.",
     technologies: ["Angular", "Node.js", "Express"],

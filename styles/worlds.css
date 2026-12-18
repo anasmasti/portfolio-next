@@ -1,0 +1,906 @@
+/* Version 3: the scene is the page. Type sits in the corners, nowhere else. */
+.worlds {
+  --ink: #f6efe7;
+  --edge: clamp(22px, 3.4vw, 56px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #020207;
+  color: var(--ink);
+  font-family: var(--display-font);
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+.worlds:is([data-sky], [data-over]) {
+  cursor: pointer;
+}
+.worlds canvas {
+  display: block;
+}
+.worlds button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.worlds :is(a, button):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+.worlds-veil {
+  z-index: 2;
+  position: absolute;
+  inset: 0;
+  background: #020207;
+  pointer-events: none;
+}
+/* Going through a door is a step into its light, never into the dark. */
+.worlds[data-stage="anas"] .worlds-veil {
+  background: radial-gradient(circle at 50% 46%, #ffd9a3, #d98350 46%, #8a3d38);
+}
+.worlds[data-stage="muzvn00"] .worlds-veil {
+  background: radial-gradient(circle at 50% 46%, #ffcf94, #b06a48 34%, #173450);
+}
+/* The name of the place at the far end of the wormhole. */
+.worlds-opening {
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+/* Two names, two hands. Both are small capitals, so they still belong together. */
+.worlds-name {
+  display: block;
+  font-size: clamp(42px, 7.2vw, 132px);
+  font-weight: 500;
+  line-height: 1;
+}
+.worlds-name i {
+  display: inline-block;
+  font-style: normal;
+}
+.worlds-name-anas {
+  color: #f0e8ff;
+  font-family: Cinzel, var(--display-font);
+  letter-spacing: 0.05em;
+  /* The face leaves room for descenders this name does not have. */
+  margin: 0 -0.05em -0.18em 0;
+  white-space: nowrap;
+}
+.worlds-name-muzvn00 {
+  color: #dfeaff;
+}
+/* The drawing is as wide as 6.6 of its letters are tall. */
+.worlds-name-muzvn00 > span:last-child {
+  position: relative;
+  display: block;
+  width: 5.55em;
+  aspect-ratio: 1000 / 144.5;
+}
+.worlds-name-muzvn00 i {
+  position: absolute;
+  top: 0;
+}
+.worlds-name svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  fill-rule: evenodd;
+}
+.worlds-door {
+  position: absolute;
+  display: grid;
+  gap: 14px;
+  transition: opacity 0.9s;
+}
+.worlds-door-role {
+  font-size: clamp(15px, 1.2vw, 20px);
+  opacity: 0.8;
+  transition: opacity 0.6s;
+}
+.worlds-door-anas {
+  top: var(--edge);
+  left: var(--edge);
+}
+.worlds .worlds-door-muzvn00 {
+  right: var(--edge);
+  bottom: var(--edge);
+  justify-items: end;
+  text-align: right;
+}
+.worlds[data-aim="anas"] .worlds-door-muzvn00,
+.worlds[data-aim="muzvn00"] .worlds-door-anas {
+  opacity: 0.5;
+}
+/* First the light, then the names, letter after letter. */
+@keyframes worlds-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+.worlds[data-dawn="wait"] :is(.worlds-door, .worlds-hint, .worlds-sound) {
+  opacity: 0;
+}
+.worlds[data-dawn="rise"] :is(.worlds-name i, .worlds-door-role) {
+  animation: worlds-rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(0.9s + var(--i, 10) * 70ms);
+}
+.worlds[data-dawn="rise"] :is(.worlds-hint, .worlds-sound) {
+  animation: worlds-rise 1.1s ease-out 2.4s backwards;
+}
+/* The type steps aside while the camera travels. */
+.worlds[data-leaving]
+  :is(button:not(.worlds-door), .worlds-minimap, .worlds-thumb) {
+  opacity: 0 !important;
+}
+/* At the entrance the chosen name leaves letter by letter, into the hole. */
+.worlds[data-stage="gate"][data-leaving] .worlds-door-role,
+.worlds[data-leaving][data-aim="anas"] .worlds-door-muzvn00,
+.worlds[data-leaving][data-aim="muzvn00"] .worlds-door-anas {
+  opacity: 0;
+}
+.worlds-home {
+  position: absolute;
+  top: calc(var(--edge) - 12px);
+  left: var(--edge);
+  min-height: 44px;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.5);
+}
+.worlds .worlds-sound {
+  z-index: 1;
+  position: absolute;
+  top: calc(var(--edge) - 12px);
+  right: var(--edge);
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.5);
+}
+.worlds .worlds-sound[aria-pressed="false"] {
+  opacity: 0.65;
+}
+.worlds .worlds-dress {
+  z-index: 1;
+  position: absolute;
+  top: calc(var(--edge) - 12px);
+  right: calc(var(--edge) + 108px);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: rgb(22 8 12 / 0.45);
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.worlds .worlds-dress:hover {
+  background: rgb(22 8 12 / 0.7);
+}
+.worlds-hint {
+  position: absolute;
+  right: 0;
+  bottom: var(--edge);
+  left: 0;
+  margin: 0;
+  z-index: 1;
+  font-size: 15px;
+  text-align: center;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+/* One corner for each thing: a name, the sound, what to do, a name. */
+.worlds[data-stage="gate"] .worlds-hint {
+  right: auto;
+  left: var(--edge);
+  text-align: left;
+}
+.worlds-map {
+  z-index: 1;
+  position: absolute;
+  top: 50%;
+  right: calc(var(--edge) - 20px);
+  display: grid;
+  transform: translateY(-50%);
+}
+.worlds-map button {
+  position: relative;
+  width: 44px;
+  height: 36px;
+}
+.worlds-map button::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+.worlds-map button[aria-current]::after {
+  transform: scale(2);
+  opacity: 1;
+}
+.worlds-map span {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.2s;
+}
+.worlds-map button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+/* Where you are, from above. It turns with the camera. */
+.worlds-minimap {
+  --dial: clamp(104px, 11vw, 156px);
+  z-index: 1;
+  position: absolute;
+  bottom: var(--edge);
+  left: var(--edge);
+  width: var(--dial);
+  height: var(--dial);
+}
+.worlds-dial {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #8e4534;
+  box-shadow: 0 0 0 2px rgb(246 239 231 / 0.85);
+}
+.worlds[data-stage="muzvn00"] .worlds-dial {
+  background: #04101b;
+}
+.worlds-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+/* Night, but light enough to find the way. */
+.worlds[data-stage="muzvn00"] .worlds-sheet {
+  filter: brightness(2.6) saturate(1.2);
+}
+.worlds-dial svg {
+  position: absolute;
+  inset: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  fill: var(--ink);
+  stroke: #1a0d12;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.worlds .worlds-pin {
+  position: absolute;
+  top: -13px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
+}
+.worlds-pin::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #ffc46b;
+  box-shadow: 0 0 0 2px #1a0d12;
+}
+.worlds-pin[data-here]::after {
+  background: var(--ink);
+}
+.worlds-pin-rift::after {
+  background: #a06bff;
+}
+.worlds[data-stage="muzvn00"] .worlds-pin-rift::after {
+  background: #4f9dff;
+}
+/* The name of a village, for as long as it takes to read it. */
+.worlds-area {
+  z-index: 1;
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--edge) - 10px);
+  margin: 0;
+  font-size: clamp(44px, 6vw, 104px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-shadow: 0 2px 40px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+.worlds kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #2b1a12;
+  color: #f6efe7;
+  font: 600 13px/1 var(--interface-font);
+}
+/* What one key does here, right now. */
+.worlds-found {
+  z-index: 2;
+  position: absolute;
+  top: 22%;
+  right: 0;
+  left: 0;
+  width: min(440px, 100% - 2 * var(--edge));
+  margin: 0 auto;
+  text-align: center;
+  text-shadow: 0 1px 24px rgb(0 0 0 / 0.75);
+  pointer-events: none;
+}
+.worlds-found h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.worlds-found p {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.worlds-found p + p {
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+.worlds .worlds-offer {
+  z-index: 1;
+  position: absolute;
+  bottom: calc(var(--edge) + 40px);
+  left: 50%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px 0 12px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #2b1a12;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.worlds .worlds-sign {
+  margin: 0;
+  padding: 0 20px;
+  background: rgb(16 6 12 / 0.72);
+  color: inherit;
+  font-weight: 400;
+}
+/* Speech: a cloud over a head, with a tail that finds its owner. */
+.worlds-bubble {
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.worlds-cloud {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: #fbf3e6;
+  color: #2b1a12;
+  transform-origin: calc(50% + var(--tail, 0px)) 100%;
+  pointer-events: auto;
+}
+.worlds[data-stage="muzvn00"] .worlds-cloud {
+  background: #e6f3f8;
+  color: #07202e;
+}
+.worlds-cloud::before,
+.worlds-cloud::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--tail, 0px));
+  border-radius: 50%;
+  background: inherit;
+}
+.worlds-cloud::before {
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  margin-left: -12px;
+}
+.worlds-cloud::after {
+  bottom: -18px;
+  width: 8px;
+  height: 8px;
+  margin-left: -2px;
+}
+.worlds-cloud p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.worlds-unsaid {
+  opacity: 0.16;
+}
+.worlds-replies {
+  display: grid;
+  gap: 4px;
+  margin: 12px -8px -6px;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.worlds-replies[data-ready] {
+  opacity: 1;
+}
+.worlds .worlds-replies button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.worlds .worlds-replies button:hover {
+  background: rgb(43 26 18 / 0.09);
+}
+.worlds-bubble-self .worlds-cloud {
+  padding: 12px 18px;
+  background: #2b1a12;
+  color: #fbf3e6;
+}
+.worlds[data-stage="muzvn00"] .worlds-bubble-self .worlds-cloud {
+  background: #0b3a50;
+  color: #e6f3f8;
+}
+/* Words beside the thing they are about. Shade, not a card. */
+.worlds[data-focus]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgb(16 6 8 / 0.86) 12%,
+    rgb(16 6 8 / 0.5) 34%,
+    transparent 56%
+  );
+  pointer-events: none;
+}
+.worlds[data-focus]:has(.worlds-tv)::after {
+  content: none;
+}
+.worlds-panel {
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  right: var(--edge);
+  bottom: 0;
+  display: grid;
+  align-content: safe center;
+  width: min(400px, 34vw);
+  padding: 72px 0 32px;
+  overflow-y: auto;
+  outline: none;
+  user-select: text;
+  touch-action: pan-y;
+}
+.worlds-panel h2 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.worlds-panel p,
+.worlds-panel li {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.worlds-panel ul {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.worlds-panel li {
+  margin: 0;
+  padding: 7px 0;
+  border-top: 1px solid rgb(246 239 231 / 0.18);
+}
+.worlds-parts {
+  opacity: 0.75;
+}
+.worlds-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.worlds-links a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.worlds .worlds-close {
+  position: absolute;
+  top: calc(var(--edge) - 12px);
+  right: -12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+/* Clothes on a rack: words for shapes, discs of cloth for colours. */
+/* Room for the ring around a chosen disc, which the scrolling edge would cut. */
+.worlds-wardrobe {
+  width: calc(min(400px, 34vw) + 12px);
+  padding-left: 12px;
+}
+.worlds-wardrobe fieldset {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.worlds-wardrobe legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+.worlds-wardrobe .worlds-parts {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.worlds-rack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.worlds-rack label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.worlds-panel .worlds-rack input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.worlds-piece {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgb(246 239 231 / 0.1);
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.worlds-piece:hover {
+  background: rgb(246 239 231 / 0.18);
+}
+.worlds-piece:has(:checked) {
+  background: var(--ink);
+  color: #2b1a12;
+}
+.worlds-dye {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--a) 0 52%,
+    var(--b) 52% 78%,
+    var(--c) 78%
+  );
+  box-shadow: inset 0 0 0 1px rgb(246 239 231 / 0.25);
+}
+.worlds-dye:has(:checked) {
+  box-shadow:
+    0 0 0 3px #16080c,
+    0 0 0 5px var(--ink);
+}
+.worlds-rack label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 7px;
+}
+/* The letter is written on paper, the message on the glass of the phone box. */
+.worlds-panel form {
+  --line: rgb(43 26 18 / 0.35);
+  display: grid;
+  gap: 18px;
+  padding: 32px 32px 28px;
+  border-radius: 4px;
+  background: #f3e7cf;
+  color: #2b1a12;
+}
+.worlds-panel[data-kind="phone"] form {
+  --line: rgb(190 232 248 / 0.4);
+  border-radius: 18px;
+  background: #06202d;
+  color: #e6f3f8;
+}
+.worlds-panel form h2 {
+  margin: 0;
+}
+.worlds-panel label span {
+  display: block;
+  font-size: 14px;
+}
+.worlds-panel :is(input, textarea) {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 500 17px/32px var(--display-font);
+  outline: none;
+}
+.worlds-panel textarea {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: repeating-linear-gradient(
+      transparent 0 31px,
+      var(--line) 31px 32px
+    )
+    local;
+  resize: none;
+}
+.worlds-panel :is(input, textarea):focus-visible {
+  box-shadow: 0 2px 0 currentcolor;
+}
+.worlds-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.worlds .worlds-panel form button {
+  justify-self: start;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #a3210f;
+  color: #fff6ea;
+  font-size: 16px;
+  font-weight: 600;
+}
+.worlds .worlds-panel[data-kind="phone"] form button {
+  background: #bfe9f7;
+  color: #06202d;
+}
+.worlds-panel form p {
+  margin: 0;
+  font-size: 15px;
+}
+.worlds-panel[data-kind="letter"]:has(.worlds-sent) {
+  text-shadow: 0 2px 20px rgb(0 0 0 / 0.6);
+}
+/* The picture sits exactly on the screen of the television. */
+.worlds-tube {
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+.worlds-tube iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.worlds-remote {
+  z-index: 1;
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--edge) - 14px);
+  left: 0;
+  display: flex;
+  gap: 8px 24px;
+  justify-content: safe center;
+  align-items: center;
+  padding: 0 var(--edge);
+  overflow-x: auto;
+}
+.worlds .worlds-remote button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.worlds .worlds-remote button:is(:hover, :last-child, [aria-pressed="true"]) {
+  opacity: 1;
+}
+.worlds-remote img {
+  width: 80px;
+  height: 45px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.worlds-remote [aria-pressed="true"] img {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.worlds-remote span {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A stick appears under the left thumb, wherever it lands. */
+.worlds-thumb {
+  z-index: 1;
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgb(246 239 231 / 0.6);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.worlds-thumb i {
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.worlds-plain {
+  padding: var(--edge);
+  overflow: auto;
+  touch-action: auto;
+}
+/* Without JavaScript the list covers the gate, whose doors would not open. */
+noscript .worlds-plain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #050308;
+}
+.worlds-plain a {
+  color: inherit;
+  font-size: 20px;
+  line-height: 2.2;
+}
+@media (orientation: portrait) {
+  /* The holes take the other two corners here. */
+  .worlds .worlds-door-anas {
+    right: var(--edge);
+    left: auto;
+    justify-items: end;
+    text-align: right;
+  }
+  .worlds .worlds-door-muzvn00 {
+    right: auto;
+    bottom: calc(var(--edge) + 56px);
+    left: var(--edge);
+    justify-items: start;
+    text-align: left;
+  }
+  .worlds-door .worlds-name {
+    font-size: clamp(36px, 8vw, 72px);
+  }
+  .worlds[data-stage="gate"] .worlds-sound {
+    top: auto;
+    bottom: calc(var(--edge) - 13px);
+    font-size: 15px;
+  }
+}
+@media (pointer: coarse) {
+  .worlds .worlds-offer {
+    padding: 0 20px;
+  }
+  .worlds-replies kbd {
+    display: none;
+  }
+}
+@media (max-width: 900px), (orientation: portrait) {
+  .worlds .worlds-dress {
+    top: calc(var(--edge) + 36px);
+    right: var(--edge);
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  /* Both bottom corners belong to the thumbs, so the map moves up. */
+  .worlds-minimap {
+    top: calc(var(--edge) + 48px);
+    bottom: auto;
+  }
+  .worlds-area {
+    bottom: 150px;
+  }
+  .worlds .worlds-offer {
+    bottom: calc(var(--edge) + 64px);
+  }
+  .worlds[data-focus]::after {
+    background: linear-gradient(
+      to top,
+      rgb(16 6 8 / 0.92) 40%,
+      transparent 70%
+    );
+  }
+  .worlds-panel {
+    top: 46%;
+    right: 0;
+    left: 0;
+    align-content: start;
+    width: auto;
+    padding: 8px var(--edge) 32px;
+  }
+  .worlds-panel[data-kind] {
+    top: 22%;
+  }
+  .worlds-panel form {
+    padding: 24px 20px;
+  }
+  .worlds .worlds-close {
+    top: 0;
+    right: calc(var(--edge) - 12px);
+  }
+  .worlds .worlds-panel[data-kind] .worlds-close {
+    color: #2b1a12;
+  }
+  .worlds .worlds-panel[data-kind="phone"] .worlds-close,
+  .worlds .worlds-panel:has(.worlds-sent) .worlds-close {
+    color: inherit;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .worlds *,
+  .worlds *::after {
+    transition: none;
+    animation: none !important;
+  }
+}

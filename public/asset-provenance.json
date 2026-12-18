@@ -26,5 +26,60 @@
     "file": "public/fonts/cinzel.ttf",
     "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
     "license": "public/fonts/cinzel-OFL.txt"
+  },
+  {
+    "file": "public/audio/cues.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/desert.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/fountain.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/gate.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/kitchen.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/meows.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/purr.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/rain.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/sea.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/steps.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
+  },
+  {
+    "file": "public/audio/wormhole.mp3",
+    "source": "Generated with https://github.com/hkchengrex/MMAudio by scripts/worlds/mmaudio.py, edited by scripts/worlds/sounds.py",
+    "license": "MMAudio model weights: CC-BY-NC 4.0, noncommercial use only"
   }
 ]

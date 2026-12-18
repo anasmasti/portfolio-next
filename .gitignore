@@ -43,3 +43,4 @@ CLAUDE.md
 AGENTS.md
 HANDOFF.md
 .claude/
+__pycache__/

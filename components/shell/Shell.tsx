@@ -27,8 +27,11 @@ export function WorldLink({
   );
 }
 export default function Shell({ children }: { children: ReactNode }) {
-  const home = usePathname() === "/";
+  const path = usePathname();
+  const home = path === "/";
   const { effects, reduced, toggleEffects } = useWorld();
+  // Version 3 fills the screen and brings its own navigation.
+  if (path === "/") return <main id="main-content">{children}</main>;
   return (
     <div className={home ? "universe-shell" : "destination-shell"}>
       <a className="skip-link" href="#main-content">

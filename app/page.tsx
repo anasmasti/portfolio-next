@@ -1,5 +1,6 @@
-import HomeHero from "../components/galaxy/HomeHero";
-export const dynamic = "force-dynamic";
+import type { Metadata } from "next";
+import Worlds from "../components/worlds/Worlds";
+export const metadata: Metadata = { title: { absolute: "Anas Galaxy" } };
 export default function HomePage() {
-  return <HomeHero />;
+  return <Worlds />;
 }

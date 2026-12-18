@@ -87,7 +87,11 @@ export function ProjectCard({
                 </a>
               ))
             ) : (
-              <span className="quiet-label">Professional experience</span>
+              <span className="quiet-label">
+                {project.category === "Games"
+                  ? "Island code coming soon"
+                  : "Professional experience"}
+              </span>
             )}
           </div>
         </div>

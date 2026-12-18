@@ -16,6 +16,12 @@ export default defineConfig([
       "no-duplicate-imports": ["error", { allowSeparateTypeImports: true }],
     },
   },
+  {
+    // The render loop writes to uniforms, geometry and refs on purpose, and
+    // nothing here goes through the React Compiler this rule protects.
+    files: ["components/worlds/**/*.tsx"],
+    rules: { "react-hooks/immutability": "off" },
+  },
   globalIgnores([
     ".next/**",
     "node_modules/**",
