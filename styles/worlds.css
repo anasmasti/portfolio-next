@@ -557,7 +557,8 @@
 .worlds .worlds-close {
   position: absolute;
   top: calc(var(--edge) - 12px);
-  right: -12px;
+  /* Inside the panel: it scrolls, so anything past its edge scrolls sideways. */
+  right: 0;
   display: grid;
   place-items: center;
   width: 44px;

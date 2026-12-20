@@ -88,6 +88,10 @@ export function Visitor({
 }) {
   const { body, joints } = useFigure("visitor");
   const [spare, setSpare] = useState<Parts | null>(null);
+  // Once fetched the clothes stay: a second copy would leave the first one
+  // hanging on the joints, out of reach, so two hats could show at once.
+  const [dressing, setDressing] = useState(false);
+  if (!dressing && isSpare(look)) setDressing(true);
   const [sheathed, sheath, mask, drawn] = useThings(
     "blade",
     "sheath",
@@ -288,7 +292,7 @@ export function Visitor({
       <group ref={group}>
         <primitive object={body} />
       </group>
-      {isSpare(look) && (
+      {dressing && (
         <Suspense fallback={null}>
           <Spare onHung={setSpare} />
         </Suspense>

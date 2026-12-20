@@ -83,6 +83,8 @@ const Pages = () => (
   </ul>
 );
 
+type Finger = { x: number; y: number; far: number; stick: boolean };
+
 export default function Worlds() {
   const { reduced } = useWorld();
   const [stage, setStage] = useState<Stage>("gate");
@@ -112,6 +114,9 @@ export default function Worlds() {
   const root = useRef<HTMLElement>(null);
   const veil = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLDivElement>(null);
+  /** Fingers on the glass. Kept across renders, or a thumb held while the
+   * listeners are rebuilt would never be let go and the visitor would run on. */
+  const held = useRef(new Map<number, Finger>());
   /** True while a transition owns the camera. */
   const busy = useRef(true);
   /** The village a guided walk was last sent to. */
@@ -591,8 +596,18 @@ export default function Worlds() {
       rig.pitch = Math.min(0.95, Math.max(-0.62, rig.pitch + dy * speed * 0.8));
       rig.looked = 0;
     };
-    type Finger = { x: number; y: number; far: number; stick: boolean };
-    const fingers = new Map<number, Finger>();
+    const fingers = held.current;
+    const release = () => {
+      rig.stick.set(0, 0);
+      if (thumb.current) thumb.current.style.opacity = "0";
+    };
+    // An open panel takes the thumb: whoever was walking stops.
+    if (focus)
+      for (const [id, finger] of fingers)
+        if (finger.stick) {
+          fingers.delete(id);
+          release();
+        }
     const scene = (event: Event) => event.target instanceof HTMLCanvasElement;
     const down = (event: PointerEvent) => {
       if (!scene(event) || event.button > 0) return;
@@ -656,11 +671,7 @@ export default function Worlds() {
       const finger = fingers.get(event.pointerId);
       fingers.delete(event.pointerId);
       if (!finger) return;
-      if (finger.stick) {
-        rig.stick.set(0, 0);
-        if (thumb.current) thumb.current.style.opacity = "0";
-        return;
-      }
+      if (finger.stick) return release();
       const tap = finger.far < 8 && event.type === "pointerup";
       if (tap && !world && !busy.current) {
         const to = holeAt(event);
