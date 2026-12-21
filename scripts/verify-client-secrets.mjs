@@ -9,10 +9,7 @@ function inspect(directory) {
     if (file.isDirectory()) inspect(target);
     else if (/\.(js|css|json|map)$/.test(file.name)) {
       checked++;
-      if (
-        secret &&
-        fs.readFileSync(target).includes(Buffer.from(secret))
-      )
+      if (secret && fs.readFileSync(target).includes(Buffer.from(secret)))
         throw new Error(
           "Server credential found in a public build asset; value withheld."
         );

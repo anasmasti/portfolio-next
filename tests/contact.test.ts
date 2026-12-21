@@ -83,8 +83,9 @@ describe("contact validation and delivery", () => {
   });
   it("does not expose provider errors", async () => {
     delivery.mockResolvedValueOnce("limited");
-    expect(await submitContact({ ok: false, message: "" }, form("limit@example.com")))
-      .toMatchObject({ ok: false, message: expect.stringContaining("wait") });
+    expect(
+      await submitContact({ ok: false, message: "" }, form("limit@example.com"))
+    ).toMatchObject({ ok: false, message: expect.stringContaining("wait") });
     delivery.mockRejectedValue(new Error("private-provider-secret"));
     const result = await submitContact(
       { ok: false, message: "" },

@@ -2,7 +2,7 @@
 
 blender --factory-startup -b -P rooms.py -- out_folder samples room [preview]
 The door is at the origin and the room opens toward +y, which is the page's -z.
-Positions of things the visitor can use are repeated in components/worlds/rooms.ts.
+Positions of things the visitor can use are repeated in components/worlds/model/rooms.ts.
 """
 import os
 import sys

@@ -8,7 +8,16 @@ export default defineConfig({
     headless: true,
     launchOptions: {
       executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
-      args: process.platform === "linux" ? ["--no-sandbox", "--ignore-gpu-blocklist", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"] : ["--enable-unsafe-swiftshader"],
+      args:
+        process.platform === "linux"
+          ? [
+              "--no-sandbox",
+              "--ignore-gpu-blocklist",
+              "--use-angle=vulkan",
+              "--enable-features=Vulkan",
+              "--disable-vulkan-surface",
+            ]
+          : ["--enable-unsafe-swiftshader"],
     },
   },
   reporter: "list",

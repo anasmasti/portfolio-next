@@ -17,7 +17,7 @@ export const archivedPortfolios = [
       },
       {
         label: "Source",
-        href: "https://github.com/anasmasti/portfolio-next/tree/2.0.2",
+        href: "https://github.com/muzvn00/portfolio-next/tree/2.0.2",
       },
     ],
     tone: "violet",
@@ -39,7 +39,7 @@ export const archivedPortfolios = [
       },
       {
         label: "Source",
-        href: "https://github.com/anasmasti/portfolio-next/tree/a7891fd0d7d9f4017fede9e0f95ee703662bf2c8",
+        href: "https://github.com/muzvn00/portfolio-next/tree/a7891fd0d7d9f4017fede9e0f95ee703662bf2c8",
       },
     ],
     tone: "violet",

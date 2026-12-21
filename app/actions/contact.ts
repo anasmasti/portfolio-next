@@ -28,7 +28,7 @@ export async function submitContact(
     .digest("hex");
   if (!allowContact(key)) return limited;
   try {
-    if (await sendContactMessage(data) === "limited") return limited;
+    if ((await sendContactMessage(data)) === "limited") return limited;
     return {
       ok: true,
       message: "Message sent. Thanks for reaching out — I’ll get back to you.",

@@ -11,6 +11,60 @@
   user-select: none;
   touch-action: none;
   outline: none;
+  /* Liquid glass, after Apple's: each control is a lens over the scene, lit
+     along its rim from above and glowing faintly where the light leaves. */
+  --glass: rgb(255 255 255 / 0.1);
+  --glass-over: rgb(255 255 255 / 0.18);
+  --glass-lens: blur(12px) saturate(1.9) brightness(1.1);
+  --glass-light:
+    inset 0 1px 1px rgb(255 255 255 / 0.55),
+    inset 0 -1px 1px rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset 0 -10px 18px -12px rgb(255 255 255 / 0.4),
+    0 10px 28px -10px rgb(0 0 0 / 0.5);
+}
+/* The glass takes on a little of each world's light. */
+.worlds[data-stage="anas"] {
+  --glass: rgb(255 226 194 / 0.12);
+  --glass-over: rgb(255 226 194 / 0.22);
+}
+.worlds[data-stage="muzvn00"] {
+  --glass: rgb(196 234 255 / 0.1);
+  --glass-over: rgb(196 234 255 / 0.2);
+}
+.worlds
+  :is(
+    .worlds-home,
+    .worlds-sound,
+    .worlds-dress,
+    .worlds-offer,
+    .worlds-close,
+    .worlds-piece,
+    .worlds-replies button,
+    .worlds-panel form button
+  ) {
+  border-radius: 999px;
+  -webkit-backdrop-filter: var(--glass-lens);
+  backdrop-filter: var(--glass-lens);
+  box-shadow: var(--glass-light);
+  transition:
+    background-color 0.2s,
+    scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* Pressed, the glass gives a little, then springs back. */
+.worlds
+  :is(
+    .worlds-home,
+    .worlds-sound,
+    .worlds-dress,
+    .worlds-offer:not(.worlds-ways, .worlds-sign),
+    .worlds-ways :is(a, button),
+    .worlds-close,
+    .worlds-piece,
+    .worlds-replies button,
+    .worlds-panel form button
+  ):active {
+  scale: 0.95;
 }
 .worlds:is([data-sky], [data-over]) {
   cursor: pointer;
@@ -146,12 +200,16 @@
 .worlds[data-leaving][data-aim="muzvn00"] .worlds-door-anas {
   opacity: 0;
 }
-.worlds-home {
+.worlds .worlds-home {
   position: absolute;
   top: calc(var(--edge) - 12px);
   left: var(--edge);
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
+  padding: 0 18px;
   z-index: 1;
+  background: var(--glass);
   font-size: 16px;
   font-weight: 500;
   text-shadow: 0 1px 14px rgb(0 0 0 / 0.5);
@@ -162,9 +220,14 @@
   top: calc(var(--edge) - 12px);
   right: var(--edge);
   min-height: 44px;
+  padding: 0 18px;
+  background: var(--glass);
   font-size: 16px;
   font-weight: 500;
   text-shadow: 0 1px 14px rgb(0 0 0 / 0.5);
+}
+.worlds :is(.worlds-home, .worlds-sound, .worlds-close):hover {
+  background: var(--glass-over);
 }
 .worlds .worlds-sound[aria-pressed="false"] {
   opacity: 0.65;
@@ -173,20 +236,19 @@
   z-index: 1;
   position: absolute;
   top: calc(var(--edge) - 12px);
-  right: calc(var(--edge) + 108px);
+  right: calc(var(--edge) + 124px);
   display: inline-flex;
   gap: 8px;
   align-items: center;
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: 10px;
-  background: rgb(22 8 12 / 0.45);
+  padding: 0 18px;
+  background: var(--glass);
   font-size: 16px;
   font-weight: 500;
-  transition: background-color 0.15s;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.5);
 }
 .worlds .worlds-dress:hover {
-  background: rgb(22 8 12 / 0.7);
+  background: var(--glass-over);
 }
 .worlds-hint {
   position: absolute;
@@ -379,19 +441,56 @@
   gap: 12px;
   align-items: center;
   min-height: 48px;
-  padding: 0 20px 0 12px;
-  border-radius: 14px;
-  background: var(--ink);
-  color: #2b1a12;
+  padding: 0 22px 0 8px;
+  background: var(--glass);
+  color: var(--ink);
   font-size: 16px;
   font-weight: 600;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
   white-space: nowrap;
   transform: translateX(-50%);
+}
+.worlds .worlds-offer:not(.worlds-ways, .worlds-sign):hover {
+  background: var(--glass-over);
+}
+/* The ways to follow: one chip each, inside one bar. */
+.worlds .worlds-offer.worlds-ways {
+  gap: 4px;
+  padding: 4px;
+}
+.worlds-ways a,
+.worlds .worlds-ways button {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.worlds-ways a:hover,
+.worlds-ways a:focus-visible,
+.worlds .worlds-ways button:hover,
+.worlds .worlds-ways button:focus-visible {
+  background: rgb(255 255 255 / 0.16);
+}
+/* The key is a bead inside the bar, as far from its rim on every side. */
+.worlds .worlds-offer kbd {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #2b1a12;
+  text-shadow: none;
 }
 .worlds .worlds-sign {
   margin: 0;
   padding: 0 20px;
-  background: rgb(16 6 12 / 0.72);
+  background: rgb(16 6 12 / 0.4);
   color: inherit;
   font-weight: 400;
 }
@@ -463,14 +562,13 @@
   gap: 10px;
   align-items: center;
   min-height: 40px;
-  padding: 0 8px;
-  border-radius: 10px;
+  padding: 0 16px 0 8px;
+  background: rgb(255 255 255 / 0.4);
   font-size: 15px;
   font-weight: 600;
-  transition: background-color 0.15s;
 }
 .worlds .worlds-replies button:hover {
-  background: rgb(43 26 18 / 0.09);
+  background: rgb(255 255 255 / 0.75);
 }
 .worlds-bubble-self .worlds-cloud {
   padding: 12px 18px;
@@ -563,6 +661,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
+  background: var(--glass);
   font-size: 22px;
 }
 /* Clothes on a rack: words for shapes, discs of cloth for colours. */
@@ -610,15 +709,13 @@
 }
 .worlds-piece {
   min-height: 40px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: rgb(246 239 231 / 0.1);
+  padding: 0 16px;
+  background: var(--glass);
   font-size: 16px;
   font-weight: 500;
-  transition: background-color 0.15s;
 }
 .worlds-piece:hover {
-  background: rgb(246 239 231 / 0.18);
+  background: var(--glass-over);
 }
 .worlds-piece:has(:checked) {
   background: var(--ink);
@@ -702,16 +799,22 @@
 .worlds .worlds-panel form button {
   justify-self: start;
   min-height: 46px;
-  padding: 0 22px;
-  border-radius: 10px;
-  background: #a3210f;
+  padding: 0 24px;
+  background: rgb(163 33 15 / 0.82);
   color: #fff6ea;
   font-size: 16px;
   font-weight: 600;
 }
+.worlds .worlds-panel form button:hover {
+  background: rgb(163 33 15 / 0.95);
+}
+/* On the phone box the glass is tinted with the water's light. */
 .worlds .worlds-panel[data-kind="phone"] form button {
-  background: #bfe9f7;
-  color: #06202d;
+  background: rgb(150 222 248 / 0.3);
+  color: #f1fbff;
+}
+.worlds .worlds-panel[data-kind="phone"] form button:hover {
+  background: rgb(150 222 248 / 0.45);
 }
 .worlds-panel form p {
   margin: 0;
@@ -849,7 +952,7 @@ noscript .worlds-plain {
 }
 @media (max-width: 900px), (orientation: portrait) {
   .worlds .worlds-dress {
-    top: calc(var(--edge) + 36px);
+    top: calc(var(--edge) + 44px);
     right: var(--edge);
     padding: 0 12px;
     font-size: 15px;
@@ -901,7 +1004,7 @@ noscript .worlds-plain {
 @media (prefers-reduced-motion: reduce) {
   .worlds *,
   .worlds *::after {
-    transition: none;
+    transition: none !important;
     animation: none !important;
   }
 }

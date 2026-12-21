@@ -9,27 +9,29 @@ import {
   outdoors,
   roam,
   rooms,
-} from "../components/worlds/rooms";
-import { asLook, clothes, plain, worn } from "../components/worlds/look";
-import { hidden, secrets, trinkets } from "../components/worlds/secrets";
-import { talks } from "../components/worlds/script";
+} from "../components/worlds/model/rooms";
+import { asLook, clothes, plain, worn } from "../components/worlds/model/look";
+import { hidden, secrets, trinkets } from "../components/worlds/model/secrets";
+import { talks } from "../components/worlds/model/script";
 import {
   houses,
+  pathX,
+  start,
+  towers,
+  villages,
+  type Spot,
+} from "../components/worlds/model/villages";
+import {
   nearVillage,
   openSide,
-  pathX,
   push,
   reach,
   settle,
   solids,
-  start,
   steer,
-  towers,
-  villages,
   walk,
   type Solid,
-  type Spot,
-} from "../components/worlds/villages";
+} from "../components/worlds/model/walking";
 
 const worlds = ["anas", "muzvn00"] as const;
 const far = (a: Spot, b: Spot) => Math.hypot(a[0] - b[0], a[1] - b[1]);

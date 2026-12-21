@@ -14,7 +14,7 @@ it("provides direct links and exposes the Discord handle if copying fails", asyn
   );
   expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
-    "https://github.com/anasmasti"
+    "https://github.com/muzvn00"
   );
   fireEvent.click(screen.getByRole("button", { name: "Copy Discord handle" }));
   expect(await screen.findByText("Discord handle: muzvn00")).toBeVisible();

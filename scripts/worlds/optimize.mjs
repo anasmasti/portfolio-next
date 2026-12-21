@@ -12,11 +12,11 @@ for (const file of await readdir(from)) {
   const { name, ext } = parse(file);
   if (ext === ".glb" || ext === ".bin")
     await copyFile(join(from, file), new URL(file, to));
-  // Where every open door is: components/worlds/Doorways.tsx draws the rooms.
+  // Where every open door is: components/worlds/scene/Doorways.tsx draws the rooms.
   if (file === "doorways.json")
     await copyFile(
       join(from, file),
-      new URL("../../components/worlds/doorways.json", import.meta.url)
+      new URL("../../components/worlds/model/doorways.json", import.meta.url)
     );
   if (ext !== ".png" || /^back-|-[01]$/.test(name)) continue;
   const image = sharp(join(from, file)).removeAlpha();

@@ -13,7 +13,7 @@ from kit import *
 OUT = Path(sys.argv[sys.argv.index('--') + 1]); LOOK = 'look' in sys.argv
 S = setup(900, 1000, 64)
 PLAIN, VISOR, GLOW, LACQUER = 'plain', 'visor', 'glow', 'lacquer'
-# What the visitor may recolour keeps its own material, white in the file: see components/worlds/look.ts.
+# What the visitor may recolour keeps its own material, white in the file: see components/worlds/model/look.ts.
 CLOTH, OVER, SASH, PANE = 'cloth', 'over', 'sash', 'pane'
 DYED = {CLOTH: (.048, .052, .165), OVER: (.135, .040, .150), SASH: (.62, .205, .035), PANE: (.95, .50, .20)}
 METAL = (VISOR, PANE)

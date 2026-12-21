@@ -3,7 +3,7 @@
 blender --factory-startup -b -P scripts/worlds/sounds.py -- <raw> <public/audio>
 Loops close on themselves and carry half a second more on both sides. steps.mp3 holds one step every half second,
 six each on sand, wet stone, stone and wood. meows.mp3 holds a meow every 1.2 seconds. cues.mp3 holds the rest, see
-`cuts` in components/worlds/ambience.ts.
+`cuts` in components/worlds/core/ambience.ts.
 """
 import aud, sys
 import numpy as np

@@ -54,10 +54,10 @@ function surface(x, y, z, ice) {
       current * 0.87 + clamp((fine - 0.52) * 2) * 0.12
     );
   }
-  const latitude = y * 13 + (swirl - .5) * 4.8 + .55 * Math.sin(z * 3 + x);
-  const jet = .5 + .5 * Math.sin(latitude);
-  const wisps = .5 + .5 * Math.sin(latitude * 5 + fine * 7);
-  const haze = clamp(.15 + jet * .48 + .24 * wisps + .35 * (fine - .45));
+  const latitude = y * 13 + (swirl - 0.5) * 4.8 + 0.55 * Math.sin(z * 3 + x);
+  const jet = 0.5 + 0.5 * Math.sin(latitude);
+  const wisps = 0.5 + 0.5 * Math.sin(latitude * 5 + fine * 7);
+  const haze = clamp(0.15 + jet * 0.48 + 0.24 * wisps + 0.35 * (fine - 0.45));
   const contrast = clamp((haze - 0.5) * 1.4 + 0.5);
   const violet = blend([28, 14, 56], [148, 92, 196], contrast);
   // Hot pink belts and pale cloud tops break up the violet.
@@ -67,10 +67,13 @@ function surface(x, y, z, ice) {
     [220, 196, 232],
     clamp((contrast - 0.72) * 3) * 0.5
   );
-  const storm = Math.hypot((x + .23) * 1.4, (y - .18) * 3.8);
+  const storm = Math.hypot((x + 0.23) * 1.4, (y - 0.18) * 3.8);
   const eye = Math.exp(-9 * storm * storm) * Math.max(z, 0);
-  return blend(cloud, [212, 144, 136], eye * (.45 + .55 * Math.cos(storm * 33 + fine * 4)));
-
+  return blend(
+    cloud,
+    [212, 144, 136],
+    eye * (0.45 + 0.55 * Math.cos(storm * 33 + fine * 4))
+  );
 }
 
 for (const world of ["anas", "muzvn00"]) {
@@ -160,7 +163,11 @@ for (let row = 0; row < nebulaSize; row++) {
     const spiral =
       (0.5 + 0.5 * Math.sin(angle * 3 - radius * 15 + noise * 3.7)) ** 3;
     const lane = nebulaNoise(x * 16 + noise, y * 16 - noise);
-    const dust = (0.12 + .88 * spiral) * Math.max(0, 1 - radius) ** 1.7 * (.2 + noise) * (.3 + lane * .75);
+    const dust =
+      (0.12 + 0.88 * spiral) *
+      Math.max(0, 1 - radius) ** 1.7 *
+      (0.2 + noise) *
+      (0.3 + lane * 0.75);
     const core = Math.exp(-radius * 19) * 0.9;
     const index = (row * nebulaSize + col) * 3;
     for (let channel = 0; channel < 3; channel++) {
