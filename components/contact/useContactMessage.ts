@@ -5,13 +5,13 @@ import {
   type ContactData,
   type ContactState,
 } from "../../lib/contact/contact-validation";
-import type { Signal } from "./useRelay";
 const emptyFields: ContactData = {
   first_name: "",
   last_name: "",
   email: "",
   phone: "",
   message: "",
+  topic: "",
 };
 
 const initialState: ContactState & { receipt: number } = {
@@ -19,28 +19,23 @@ const initialState: ContactState & { receipt: number } = {
   message: "",
   receipt: 0,
 };
-export function useContactMessage(pulseReceiver: () => void) {
+/** One message to Anas, from the contact page or from inside the worlds. */
+export function useContactMessage() {
   const [fields, setFields] = useState(emptyFields);
-  const [showPhone, setShowPhone] = useState(false);
-  const [showPhoneError, setShowPhoneError] = useState(false);
   function change(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target;
-    pulseReceiver();
-    if (name === "phone" && event.target instanceof HTMLInputElement) {
-      event.target.setCustomValidity(phoneError(value));
-    }
+    if (name === "phone") event.target.setCustomValidity(phoneError(value));
     setFields((previous) => ({ ...previous, [name]: value }));
   }
+
+  const pick = (topic: string) =>
+    setFields((previous) => ({ ...previous, topic }));
 
   const [state, action, pending] = useActionState(
     async (previous: typeof initialState, data: FormData) => {
       try {
         const result = await submitContact(previous, data);
-        if (result.ok) {
-          setFields(emptyFields);
-          setShowPhone(false);
-          setShowPhoneError(false);
-        }
+        if (result.ok) setFields(emptyFields);
         return { ...result, receipt: previous.receipt + Number(result.ok) };
       } catch {
         return {
@@ -53,37 +48,5 @@ export function useContactMessage(pulseReceiver: () => void) {
     },
     initialState
   );
-
-  const phase: Signal["phase"] = pending
-    ? "sending"
-    : state.ok
-      ? "sent"
-      : state.message
-        ? "failed"
-        : "idle";
-  const completed = [
-    !!fields.first_name.trim() && !!fields.last_name.trim(),
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email),
-    fields.message.trim().length >= 10,
-  ];
-  const completedChannels = completed.reduce(
-    (mask, ready, i) => (ready ? mask | (1 << i) : mask),
-    0
-  );
-  const readiness = completed.filter(Boolean).length;
-  return {
-    fields,
-    showPhone,
-    setShowPhone,
-    showPhoneError,
-    setShowPhoneError,
-    state,
-    action,
-    pending,
-    phase,
-    readiness,
-    completedChannels,
-    change,
-    phoneHint: phoneError(fields.phone),
-  };
+  return { fields, state, action, pending, change, pick };
 }

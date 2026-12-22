@@ -5,8 +5,6 @@ export type Spot = readonly [x: number, z: number];
 export type Village = {
   id: string;
   name: string;
-  /** The page with the same content, for devices without 3D. */
-  href: string;
   stop: Spot;
   guide: Spot;
 };
@@ -84,35 +82,30 @@ export const villages: Record<World, Village[]> = {
     {
       id: "about",
       name: "About",
-      href: "/about",
       stop: onPath("anas", -2.5),
       guide: [3, -8],
     },
     {
       id: "projects",
       name: "Projects",
-      href: "/projects",
       stop: onPath("anas", -31),
       guide: [2.5, -36.2],
     },
     {
       id: "skills",
       name: "Skills",
-      href: "/skills",
       stop: onPath("anas", -61),
       guide: [2.6, -66],
     },
     {
       id: "writing",
       name: "Writing",
-      href: "https://anasmasti.medium.com/",
       stop: onPath("anas", -89),
       guide: [2.9, -93.4],
     },
     {
       id: "contact",
       name: "Contact",
-      href: "/contact",
       stop: onPath("anas", -113),
       guide: [2.4, -118],
     },
@@ -121,14 +114,12 @@ export const villages: Record<World, Village[]> = {
     {
       id: "gameplay",
       name: "Gameplay",
-      href: "/youtube?world=muzvn00",
       stop: onPath("muzvn00", -3),
       guide: [2.2, -8.4],
     },
     {
       id: "contact",
       name: "Contact",
-      href: "/contact?world=muzvn00",
       stop: onPath("muzvn00", -42),
       guide: [2.5, -45.4],
     },

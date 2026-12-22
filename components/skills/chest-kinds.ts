@@ -1,4 +1,4 @@
-import type { SkillId } from "./useExpedition";
+import type { SkillId } from "../../lib/catalog/skills";
 
 export const chestKinds = [
   "moon",
@@ -17,12 +17,4 @@ export const chestKind: Record<SkillId, ChestKind> = {
   quality: "star",
   design: "astral",
   ai: "nebula",
-};
-
-export const chestNames: Record<ChestKind, string> = {
-  moon: "Moon chest",
-  star: "Starsteel chest",
-  astral: "Astral chest",
-  nebula: "Nebula chest",
-  pirate: "Pirate chest",
 };

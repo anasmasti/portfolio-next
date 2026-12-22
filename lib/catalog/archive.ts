@@ -20,7 +20,6 @@ export const archivedPortfolios = [
         href: "https://github.com/muzvn00/portfolio-next/tree/2.0.2",
       },
     ],
-    tone: "violet",
   },
   {
     id: "wireframe-portfolio",
@@ -42,7 +41,6 @@ export const archivedPortfolios = [
         href: "https://github.com/muzvn00/portfolio-next/tree/a7891fd0d7d9f4017fede9e0f95ee703662bf2c8",
       },
     ],
-    tone: "violet",
   },
   {
     id: "old-portfolio",
@@ -53,7 +51,6 @@ export const archivedPortfolios = [
     technologies: ["Angular", "Node.js", "Express"],
     image: "/static/images/projects/old.webp",
     imageAlt: "The earlier portfolio archive artwork",
-    tone: "amber",
     links: [
       {
         label: "Visit archive",

@@ -197,6 +197,8 @@ export function useControls(
     const scene = (event: Event) => event.target instanceof HTMLCanvasElement;
     const down = (event: PointerEvent) => {
       if (!scene(event) || event.button > 0) return;
+      // The click that closes the menu does nothing else.
+      if (document.querySelector(":popover-open")) return;
       const { clientX: x, clientY: y, pointerType } = event;
       const stick =
         pointerType !== "mouse" &&

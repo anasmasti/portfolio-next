@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { type ReactNode } from "react";
-import { connection } from "next/server";
 import "../styles/site.css";
-import WorldProvider from "../components/shell/WorldProvider";
-import Shell from "../components/shell/Shell";
+import { siteUrl } from "../lib/site";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://anasmasti.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Anas Galaxy",
     template: "%s | Anas Galaxy",
@@ -22,14 +20,9 @@ export const metadata: Metadata = {
     description:
       "Two worlds. One curious mind. Explore the work of Anas Masti, also known as Muzvn00.",
   },
-  twitter: { card: "summary", creator: "@muzvn00" },
+  twitter: { card: "summary_large_image", creator: "@muzvn00" },
 };
-export default async function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  await connection();
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -41,11 +34,7 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body>
-        <WorldProvider>
-          <Shell>{children}</Shell>
-        </WorldProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

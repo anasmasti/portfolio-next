@@ -1,4 +1,5 @@
 import { worlds, type World } from "../../../lib/catalog/world";
+import Menu from "../../places/Menu";
 import Name from "./Name";
 import Pages from "./Pages";
 
@@ -38,6 +39,8 @@ export default function Gate({
           <span className="worlds-door-role">{roles[id]}</span>
         </button>
       ))}
+      {/* For whoever has a minute, not an evening. Works before the scene does. */}
+      <Menu />
     </>
   );
 }

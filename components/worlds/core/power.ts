@@ -1,4 +1,4 @@
-import { isLimitedDevice } from "../../galaxy/device-performance";
+import { isLimitedDevice } from "./device-performance";
 
 /** Graphics that live inside the processor or a phone, and the old small cards. */
 const small =

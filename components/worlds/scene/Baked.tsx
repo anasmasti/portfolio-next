@@ -14,6 +14,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { World } from "../../../lib/catalog/world";
+import { asset } from "../../../lib/asset";
 import { createGltfLoader } from "../../../lib/gltf-loader";
 import { air, hazeGLSL, noiseGLSL, skyGLSL } from "../core/air";
 import { pack, queued } from "../core/pack";
@@ -29,9 +30,9 @@ const withDraco = (loader: GLTFLoader) => {
 const asIs = (loader: ImageBitmapLoader) => {
   loader.setOptions({ premultiplyAlpha: "none", colorSpaceConversion: "none" });
 };
-const model = (name: string) => `${folder}${name}.glb`;
+const model = (name: string) => asset(`${folder}${name}.glb`);
 const image = (name: string) =>
-  `${folder}${name}${isWeak() ? "-small" : ""}.webp`;
+  asset(`${folder}${name}${isWeak() ? "-small" : ""}.webp`);
 
 export const useModel = (name: string) =>
   useLoader(GLTFLoader, model(name), withDraco);

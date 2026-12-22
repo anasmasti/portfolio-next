@@ -2,12 +2,12 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 const action = vi.hoisted(() => vi.fn());
 vi.mock("../app/actions/contact", () => ({ submitContact: action }));
-import ContactPanel from "../components/contact/ContactPanel";
+import Letter from "../components/contact/Letter";
 beforeEach(() => {
   action.mockReset();
 });
 it("provides direct links and exposes the Discord handle if copying fails", async () => {
-  render(<ContactPanel />);
+  render(<Letter />);
   expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
     "href",
     "https://www.linkedin.com/in/anasmasti/"
@@ -16,8 +16,8 @@ it("provides direct links and exposes the Discord handle if copying fails", asyn
     "href",
     "https://github.com/muzvn00"
   );
-  fireEvent.click(screen.getByRole("button", { name: "Copy Discord handle" }));
-  expect(await screen.findByText("Discord handle: muzvn00")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Copy Discord name" }));
+  expect(await screen.findByText("Discord name: muzvn00")).toBeVisible();
 });
 function fillForm() {
   fireEvent.change(screen.getByLabelText("First name"), {
@@ -41,7 +41,7 @@ it("shows pending and success only after the mocked action completes", async () 
         resolve = done;
       })
   );
-  render(<ContactPanel />);
+  render(<Letter />);
   fillForm();
   fireEvent.submit(
     screen.getByRole("button", { name: "Send message" }).closest("form")!
@@ -59,7 +59,7 @@ it("keeps a failed message available for retry", async () => {
     ok: false,
     message: "Delivery unavailable. Please try again.",
   });
-  render(<ContactPanel />);
+  render(<Letter />);
   fillForm();
   fireEvent.submit(
     screen.getByRole("button", { name: "Send message" }).closest("form")!
@@ -76,7 +76,7 @@ it("keeps a failed message available for retry", async () => {
 });
 it("recovers from a rejected network action without losing the message", async () => {
   action.mockRejectedValue(new Error("Network unavailable"));
-  render(<ContactPanel />);
+  render(<Letter />);
   fillForm();
   fireEvent.submit(
     screen.getByRole("button", { name: "Send message" }).closest("form")!

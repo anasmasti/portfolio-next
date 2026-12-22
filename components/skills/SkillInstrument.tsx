@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { FiArrowUpRight, FiNavigation, FiSearch } from "react-icons/fi";
 import {
@@ -9,7 +10,6 @@ import {
   qiblaBearing,
   searchPortfolio,
 } from "./skill-demos";
-import { WorldLink } from "../shell/Shell";
 
 export type DemoId = "frontend" | "mobile" | "tools";
 
@@ -73,7 +73,7 @@ function SearchDemo() {
         <ul className="demo-results">
           {results.map(({ project, corrections }) => (
             <li key={project.id}>
-              <WorldLink href={`/projects#${project.id}`}>
+              <Link href={`/projects#${project.id}`}>
                 <span>
                   <strong>{project.name}</strong>
                   <small>{project.technologies.slice(0, 3).join(" · ")}</small>
@@ -82,7 +82,7 @@ function SearchDemo() {
                   {corrections ? "Typo match" : "Exact match"}
                 </span>
                 <FiArrowUpRight aria-hidden="true" />
-              </WorldLink>
+              </Link>
             </li>
           ))}
         </ul>

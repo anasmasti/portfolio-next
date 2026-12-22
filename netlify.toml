@@ -1,0 +1,11 @@
+# Netlify serves these files itself and does not apply the headers of
+# next.config.js to them. Their addresses carry the version (lib/asset.ts).
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,5 +1,4 @@
 export const categories = [
-  "All",
   "Libraries",
   "Developer Tools",
   "Mobile Apps",
@@ -10,14 +9,12 @@ export type Category = (typeof categories)[number];
 export type Project = {
   id: string;
   name: string;
-  category: Exclude<Category, "All">;
+  category: Category;
   description: string;
   technologies: string[];
   image: string;
   imageAlt: string;
   links: { label: string; href: string }[];
-  tone: string;
-  featured?: boolean;
 };
 export const projects: Project[] = [
   {
@@ -29,8 +26,6 @@ export const projects: Project[] = [
     technologies: ["TypeScript", "Angular", "Signals"],
     image: "/images/project-logos/searchivo.svg",
     imageAlt: "Searchivo logo",
-    tone: "mint",
-    featured: true,
     links: [
       { label: "Explore project", href: "https://searchivo.netlify.app/" },
       { label: "Source", href: "https://github.com/yovi-labs/searchivo" },
@@ -45,8 +40,6 @@ export const projects: Project[] = [
     technologies: ["React Native", "TypeScript", "Node.js"],
     image: "/images/project-logos/ilm.png",
     imageAlt: "ILM — علم logo",
-    tone: "green",
-    featured: true,
     links: [
       {
         label: "Google Play",
@@ -63,8 +56,6 @@ export const projects: Project[] = [
     technologies: ["Angular", "TypeScript", "Intl"],
     image: "/images/project-logos/extra-pipe.svg",
     imageAlt: "Extra Pipe logo",
-    tone: "violet",
-    featured: true,
     links: [
       { label: "Documentation", href: "https://extra-pipe.netlify.app/" },
       { label: "npm", href: "https://www.npmjs.com/package/extra-pipe" },
@@ -80,7 +71,6 @@ export const projects: Project[] = [
     technologies: ["UEFN", "Verse", "Blender"],
     image: "/images/tokyocity-racing.webp",
     imageAlt: "TokyoCity Racing, three cars on a wet neon street at night",
-    tone: "violet",
     links: [
       {
         label: "Play in Fortnite",
@@ -97,7 +87,6 @@ export const projects: Project[] = [
     technologies: ["TypeScript", "Angular", "React"],
     image: "/images/project-logos/sketchbook.svg",
     imageAlt: "Sketchbook logo",
-    tone: "amber",
     links: [
       { label: "Documentation", href: "https://sketchbook.lassfar.com/" },
       { label: "Source", href: "https://github.com/lassfar/sketchbook" },
@@ -112,7 +101,6 @@ export const projects: Project[] = [
     technologies: ["React Native", "Expo", "TypeScript"],
     image: "/images/project-logos/qeblah.png",
     imageAlt: "Qeblah logo",
-    tone: "green",
     links: [
       {
         label: "Google Play",
@@ -129,7 +117,6 @@ export const projects: Project[] = [
     technologies: ["React Native", "Expo", "SunCalc"],
     image: "/images/project-logos/sunny.png",
     imageAlt: "Wait, Is It Sunny? logo",
-    tone: "amber",
     links: [
       {
         label: "Google Play",
@@ -146,7 +133,6 @@ export const projects: Project[] = [
     technologies: ["VS Code", "JSON", "TextMate"],
     image: "/images/project-logos/just-black.png",
     imageAlt: "Just Black 3 logo",
-    tone: "violet",
     links: [
       {
         label: "Source & VSIX setup",
@@ -163,7 +149,6 @@ export const projects: Project[] = [
     technologies: ["Node.js", "Codex skill", "Localization"],
     image: "/images/project-logos/screenloom.png",
     imageAlt: "Screenloom logo",
-    tone: "blue",
     links: [
       {
         label: "Source & installation",
@@ -180,7 +165,6 @@ export const projects: Project[] = [
     technologies: ["Angular", "NGXS", "Storybook", "Cypress"],
     image: "/static/images/projects/trescal.webp",
     imageAlt: "Trescal archive artwork",
-    tone: "blue",
     links: [{ label: "Company website", href: "https://www.trescal.com/" }],
   },
   {
@@ -192,7 +176,6 @@ export const projects: Project[] = [
     technologies: ["Angular", "NgRx", "Node.js", "MongoDB"],
     image: "/static/images/projects/bp.webp",
     imageAlt: "Banque Populaire archive artwork",
-    tone: "amber",
     links: [],
   },
   {
@@ -204,7 +187,6 @@ export const projects: Project[] = [
     technologies: ["Angular", "NgRx", "Cypress"],
     image: "/static/images/projects/mediexperts.webp",
     imageAlt: "Mediexperts Academy archive artwork",
-    tone: "green",
     links: [],
   },
 ];

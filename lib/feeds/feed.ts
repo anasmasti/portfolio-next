@@ -39,6 +39,12 @@ export function readXmlEntries(xml: string, tag: string) {
   return Array.from(xml.matchAll(pattern), (match) => match[1]);
 }
 
+/** Lets the CDN answer for a feed that was read well. Failures are never kept. */
+export const feedCache = {
+  "Cache-Control":
+    "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+};
+
 export async function fetchFeed(url: string) {
   const response = await fetch(url, {
     next: { revalidate: 3600 },

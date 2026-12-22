@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { asset } from "../../../lib/asset";
 import { useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import {
@@ -29,7 +30,7 @@ export default function Rugs() {
   const front = useMemo(() => ({ value: 0 }), []);
   const reached = useRef(0);
   const images = useTexture(
-    patterns.map((i) => `/models/worlds/rug-${i}.webp`),
+    patterns.map((i) => asset(`/models/worlds/rug-${i}.webp`)),
     (textures) => {
       for (const texture of textures as Texture[]) {
         texture.colorSpace = SRGBColorSpace;

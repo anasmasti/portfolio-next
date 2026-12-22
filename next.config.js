@@ -1,7 +1,11 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- this file is CommonJS
+const { version } = require("./package.json");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: { ASSET_VERSION: version },
   experimental: { serverActions: { bodySizeLimit: "32kb" } },
   async headers() {
     const production = process.env.NODE_ENV === "production";

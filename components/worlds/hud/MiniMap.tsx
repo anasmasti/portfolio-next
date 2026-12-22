@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { asset } from "../../../lib/asset";
 import type { World } from "../../../lib/catalog/world";
 import { rig } from "../core/rig";
 import { rift, villages } from "../model/villages";
@@ -69,7 +70,9 @@ export default function MiniMap({
         <div
           ref={sheet}
           className="worlds-sheet"
-          style={{ backgroundImage: `url(/models/worlds/map-${world}.webp)` }}
+          style={{
+            backgroundImage: `url(${asset(`/models/worlds/map-${world}.webp`)})`,
+          }}
         />
         <svg ref={arrow} viewBox="-10 -10 20 20" aria-hidden="true">
           <path d="M0-7.5 5.6 6 0 3-5.6 6Z" />

@@ -12,11 +12,10 @@ import {
   type Material,
   type PointLight,
 } from "three";
-import { capabilities } from "../../../lib/catalog/skills";
+import { capabilities, type SkillId } from "../../../lib/catalog/skills";
 import type { MediumPost } from "../../../lib/feeds/medium";
 import { chestKind } from "../../skills/chest-kinds";
 import { loadEquipment } from "../../skills/expedition-model";
-import type { SkillId } from "../../skills/useExpedition";
 import Baked from "./Baked";
 import { Screen } from "./Flooded";
 import { Books, Gallery, Plaques } from "./Pictures";

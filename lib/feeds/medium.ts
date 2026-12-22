@@ -7,7 +7,8 @@ export type MediumPost = {
   date: string;
 };
 
-const FEED_URL = "https://anasmasti.medium.com/feed";
+export const MEDIUM_URL = "https://anasmasti.medium.com/";
+const FEED_URL = `${MEDIUM_URL}feed`;
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",

@@ -2,6 +2,7 @@
 // MMAudio and cut by scripts/worlds/sounds.py; the few notes are played here.
 // Beds follow the rig, cues answer the visitor.
 import { audio, play, seeded, Take, type Mixer } from "../../audio/synth";
+import { asset } from "../../../lib/asset";
 import type { World } from "../../../lib/catalog/world";
 import { rig } from "./rig";
 import { pets } from "../model/rooms";
@@ -55,7 +56,7 @@ function recording(name: keyof typeof turns | Cuts) {
   const { ctx } = desk!.m;
   let file = files.get(name);
   if (!file) {
-    file = fetch(`/audio/${name}.mp3`)
+    file = fetch(asset(`/audio/${name}.mp3`))
       .then((answer) => answer.arrayBuffer())
       .then((data) => ctx.decodeAudioData(data))
       .catch(() => {

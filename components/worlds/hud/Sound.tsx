@@ -51,6 +51,8 @@ export default function Sound({
       const code = event instanceof KeyboardEvent && event.code;
       // Browsers do not count Escape as permission to play.
       if (code === "Escape") return;
+      // Whoever takes the short way did not come for the sound.
+      if ((event.target as Element).closest?.(".menu")) return;
       stop();
       if (code !== "KeyM" && !button.current?.contains(event.target as Node))
         turn(true);

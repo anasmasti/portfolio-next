@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useMemo } from "react";
+import { asset } from "../../../lib/asset";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, FileLoader, type Mesh } from "three";
 import { lights } from "../core/air";
@@ -17,8 +18,10 @@ import Trinkets from "./Trinkets";
 
 /** The sand itself takes the shadows of those who walk on it. */
 function Dunes() {
-  const data = useLoader(FileLoader, "/models/worlds/heights.bin", (loader) =>
-    loader.setResponseType("arraybuffer")
+  const data = useLoader(
+    FileLoader,
+    asset("/models/worlds/heights.bin"),
+    (loader) => loader.setResponseType("arraybuffer")
   );
   useMemo(() => loadDunes(data as ArrayBuffer), [data]);
   const { scene } = useModel("ground");

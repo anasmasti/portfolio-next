@@ -57,9 +57,7 @@ const Links = ({ links }: { links: Link[] }) =>
 
 /** A letter to Anas, or a message on the machine of Muzvn00. */
 function Letter({ phone, onSent }: { phone: boolean; onSent: () => void }) {
-  const { fields, change, state, action, pending } = useContactMessage(
-    () => {}
-  );
+  const { fields, change, state, action, pending } = useContactMessage();
   const { receipt } = state;
   useEffect(() => {
     if (receipt) onSent();

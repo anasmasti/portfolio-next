@@ -1,21 +1,15 @@
 import Link from "next/link";
-import { worlds } from "../../../lib/catalog/world";
-import { villages } from "../model/villages";
+import { places } from "../../../lib/catalog/places";
 
-/** Every place in both worlds as a plain page, for when the worlds cannot be drawn. */
+/** Every place as a plain page, for when the worlds cannot be drawn. */
 export default function Pages() {
   return (
     <ul>
-      {worlds.flatMap((id) =>
-        villages[id].map(({ name, href }) => (
-          <li key={href}>
-            <Link href={href}>
-              {name}
-              {id === "muzvn00" && ", Muzvn00"}
-            </Link>
-          </li>
-        ))
-      )}
+      {places.map(({ id, name, href }) => (
+        <li key={id}>
+          <Link href={href}>{name}</Link>
+        </li>
+      ))}
     </ul>
   );
 }

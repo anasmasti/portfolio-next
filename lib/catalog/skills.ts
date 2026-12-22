@@ -108,3 +108,4 @@ export const capabilities = [
     projects: [],
   },
 ] as const;
+export type SkillId = (typeof capabilities)[number]["id"];

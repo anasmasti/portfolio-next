@@ -9,13 +9,12 @@ import type { World } from "../../lib/catalog/world";
 import type { MediumPost } from "../../lib/feeds/medium";
 import type { GameplayVideo } from "../../lib/feeds/youtube";
 import { useFeed } from "../feeds/useFeed";
-import SceneBoundary from "../galaxy/SceneBoundary";
-import { useWorld } from "../shell/WorldProvider";
 import { cue } from "./core/ambience";
 import { placePlayer, rig } from "./core/rig";
 import { useControls } from "./hooks/useControls";
 import { useFleeting } from "./hooks/useFleeting";
 import { useJourney } from "./hooks/useJourney";
+import { useReduced } from "./hooks/useReduced";
 import Found from "./hud/Found";
 import Gate from "./hud/Gate";
 import Hint, { hintFor } from "./hud/Hint";
@@ -36,6 +35,7 @@ import { villages, worldName } from "./model/villages";
 import { openSide } from "./model/walking";
 import { fetchRoom } from "./scene/Baked";
 import type { Near } from "./scene/Explorer";
+import SceneBoundary from "./scene/SceneBoundary";
 
 const WorldsCanvas = dynamic(() => import("./scene/WorldsCanvas"), {
   ssr: false,
@@ -47,7 +47,7 @@ const none: MediumPost[] = [];
  * The scene draws on a canvas; everything to read or press lies over it.
  */
 export default function Worlds() {
-  const { reduced } = useWorld();
+  const reduced = useReduced();
   const [aim, setAim] = useState<World | null>(null);
   const [near, setNear] = useState<Near>(null);
   const [focus, setFocus] = useState<Exhibit | null>(null);
@@ -76,6 +76,8 @@ export default function Worlds() {
   const sky = useRef(false);
   /** Whether the mouse was steering the camera before a panel needed it. */
   const steering = useRef(false);
+  /** The hole that was chosen before the scene was there to fall through. */
+  const wanted = useRef<World | null>(null);
   /** How far the wheel has gone, in front of the holes or out of a world. */
   const depth = useRef(0);
 
@@ -349,6 +351,8 @@ export default function Worlds() {
 
   const offer = world && !focus && !leaving ? offerFor(near, found) : null;
   const hint = hintFor({
+    waiting: dawn === "wait",
+    aim,
     inWorld: !!world,
     touch,
     climbing,
@@ -390,7 +394,13 @@ export default function Worlds() {
             posts={posts ?? none}
             poster={featured[0].image}
             sent={sent}
-            onReady={journey.ready}
+            onReady={() => {
+              journey.ready();
+              if (!wanted.current) return;
+              point(wanted.current);
+              go(wanted.current);
+              wanted.current = null;
+            }}
             onSettled={journey.settled}
             onNear={setNear}
             onTalk={setTalk}
@@ -433,7 +443,13 @@ export default function Worlds() {
         </AnimatePresence>
 
         {!world ? (
-          <Gate onPoint={point} onGo={go} />
+          <Gate
+            onPoint={point}
+            onGo={(to) => {
+              if (dawn === "wait") wanted.current = to;
+              else go(to);
+            }}
+          />
         ) : (
           <>
             <h1 className="sr-only">{worldName[world]}</h1>

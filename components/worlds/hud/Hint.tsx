@@ -1,7 +1,16 @@
 import { AnimatePresence, motion } from "motion/react";
+import type { World } from "../../../lib/catalog/world";
+
+/** What waits on the other side of each hole. */
+const beyond: Record<World, string> = {
+  anas: "a Moroccan town built from my work",
+  muzvn00: "a rainy Japanese night of gameplay",
+};
 
 /** The one line that says what to do next, or nothing once it is clear. */
 export function hintFor({
+  waiting,
+  aim,
   inWorld,
   touch,
   climbing,
@@ -10,6 +19,10 @@ export function hintFor({
   moved,
   letters,
 }: {
+  /** The first picture is still being prepared. */
+  waiting: boolean;
+  /** The hole the visitor is pointing at, in front of both. */
+  aim: World | null;
   inWorld: boolean;
   touch: boolean;
   climbing: boolean;
@@ -21,10 +34,12 @@ export function hintFor({
   /** The walking keys, as this keyboard names them. */
   letters: string;
 }) {
-  if (!inWorld)
-    return touch
-      ? "Tap a black hole, or swipe up"
-      : "Click a black hole, or scroll to fall in";
+  if (waiting) return "Loading the black holes…";
+  if (!inWorld) {
+    if (touch) return "Tap a black hole, or swipe up";
+    if (aim) return `Click to enter ${beyond[aim]}`;
+    return "Click a black hole, or scroll to fall in";
+  }
   if (climbing) return "Keep scrolling to leave this world";
   if (busy) return "";
   if (sky)
